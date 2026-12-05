@@ -83,6 +83,25 @@ return {
 					"be unapologetically herself."
 				}
 			},
+			res_mall_sarah = {
+				name = 'Sarah',
+				text = {
+					"{V:1}#1#{} act as {C:attention}#2#s{}",
+					"instead of its actual",
+					"rank during scoring",
+					"Use to {C:attention}Edit"
+				},
+				res_bio = {
+					"{C:res_set_canon}The Mall{}'s smartest mind and",
+					"{C:res_mall_chloe}Chloe{}'s girlfriend. Repurposed",
+					"experiments involving {C:attention}artificial",
+					"{C:attention}life{} to create a {C:attention}tail{} for her.",
+					"By the time she realised that",
+					"this was a mistake...",
+					" ",
+					"{C:res_mall_cheshire}It was already too late."
+				}
+			},
 			res_mall_sophie = {
 				name = 'Sophie',
 				text = {

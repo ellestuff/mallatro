@@ -31,6 +31,7 @@ for _, v in ipairs{ -- Residents
 	"chloe",
 	"furry",
 	"cheshire",
+	"sarah",
 	"sophie",
 	"41",
 	"feri",

@@ -41,25 +41,22 @@ Mallatro.Resident = SMODS.Center:extend{
 	res_can_active = function(self,card)
 		return true
 	end,
-	set_ability = function(self,card,initial,delay_sprites)
-		if card.ability.res_active then
-			card.ability.res_active.charges = card.ability.res_active.charges or card.ability.res_active.max
-			card.ability.res_active.cost = card.ability.res_active.cost or card.ability.res_active.max
-			card.ability.res_active.gain = card.ability.res_active.gain
-
-			-- i can't get this to work :(
-			--[[if card.area and card.area == SMODS.RunSelect.Internals.preview_area then
-				local c = card.ability.res_active.charges
-				card.ability.res_active.charges = 0
-				Mallatro.ease_charges(card,c,nil,true)
-			end]]
-		end
-	end,
 	res_active = function(self,card) end
 }
 G.C.SET.mall_Resident = HEX("a86de2")
 G.C.SECONDARY_SET.mall_Resident = HEX("cd97ef")
 G.ARGS.LOC_COLOURS.mall_Resident = HEX("cd97ef")
+
+local csa_hook=Card.set_ability
+function Card:set_ability(...)
+	csa_hook(self,...)
+	if self.ability.res_active then
+		self.ability.res_active.charges = self.ability.res_active.charges or self.ability.res_active.max
+		self.ability.res_active.cost = self.ability.res_active.cost or self.ability.res_active.max
+		self.ability.res_active.gain = self.ability.res_active.gain
+	end
+end
+
 
 function Mallatro.ResidentSet(t)
 	Mallatro.resident_sets[t.key] = t
@@ -164,8 +161,16 @@ Mallatro.collection_set = "all"
 function Mallatro.create_UIBox_your_collection_residents()
 
 	local pool = {}
-	for k, v in pairs(G.P_CENTER_POOLS.mall_Resident) do
-		if not v.no_collection and (v.res_set == Mallatro.collection_set or Mallatro.collection_set=="all") then pool[#pool+1] = v end
+	if Mallatro.collection_set=="all" then
+		for _, s in pairs(Mallatro.resident_sets_ordered) do
+			for _, v in pairs(G.P_CENTER_POOLS.mall_Resident) do
+				if not v.no_collection and v.res_set == s.key then pool[#pool+1] = v end
+			end
+		end
+	else
+		for k, v in pairs(G.P_CENTER_POOLS.mall_Resident) do
+			if not v.no_collection and v.res_set == Mallatro.collection_set then pool[#pool+1] = v end
+		end
 	end
 
 	local rows = {2,2}

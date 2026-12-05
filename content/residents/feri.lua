@@ -2,5 +2,37 @@ Mallatro.Resident{
 	key="feri",
 	colour = HEX("ff6cf4"),
 	res_set = "cameo",
-	pos = {x=3,y=2}
+	pos = {x=3,y=2},
+	config = {res_active = {max=3,cost=1}, extra = {basex = .4,xmod=.2,suitx={}}},
+	loc_vars = function(self, info_queue, card) -- code by @eremel_ tyyy
+		local suit_elements = {}
+		for _, suit in ipairs(SMODS.Suit.obj_buffer) do
+			localize({type='descriptions', set='Other', key='mall_feri_suitx', nodes=suit_elements, vars={card.ability.extra.suitx[suit], colours = {G.C.SUITS[suit]}}})
+		end
+		local out = {n=G.UIT.R, config = {padding = 0.1}, nodes = {}}
+		for _, suit_nodes in ipairs(suit_elements) do
+			out.nodes[#out.nodes+1] = {n=G.UIT.C, nodes = suit_nodes}
+		end
+		return {vars = {card.ability.extra.xmod,elements = {out}}}
+	end,
+	set_ability = function(self,card,initial,delay_sprites)
+		for i, v in ipairs(SMODS.Suit.obj_buffer) do
+			card.ability.extra.suitx[v] = card.ability.extra.basex
+		end
+	end,
+	res_can_active = function(self,card)
+		return #G.hand.highlighted > 0
+	end,
+	res_active = function(self, card)
+		local targets = G.hand.highlighted
+		for _, v in ipairs(targets) do
+			card.ability.extra.suitx[v.config.card.suit] = card.ability.extra.suitx[v.config.card.suit] + card.ability.extra.xmod
+		end
+		SMODS.destroy_cards(targets)
+		card:juice_up()
+		SMODS.draw_cards(#targets)
+	end,
+	update = function(self,card,dt)
+		if G.hand then card.ability.res_active.cost = #G.hand.highlighted end
+	end
 }

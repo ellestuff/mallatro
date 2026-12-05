@@ -44,7 +44,7 @@ return {
 					" ",
 					"When she discovered {C:res_set_canon}The Mall",
 					"it didn't take long for her to",
-					"make up her mind."
+					"make up her mind"
 				}
 			},
 			res_mall_furry = {
@@ -117,7 +117,12 @@ return {
 			res_mall_feri = {
 				name = 'Feri',
 				text = {
-					--Heart Cards can be consumed by this card to increase the amount of +mult permanently added to scored hearts cards, needed amount of hearts to increase Mult given increases each time it increases
+					"Use to {C:red}destroy{} cards and",
+					"gain {C:white,X:attention}X#1#{} scoring values",
+					"for cards of that suit",
+					"All suits start with",
+					"{C:red}low{} scoring values",
+					"{element:1}"
 				},
 				res_bio = {
 					"This energetic {C:res_mall_feri}Pop Star{} is all",
@@ -180,6 +185,10 @@ return {
 					"unseeded run to",
 					"learn more",
 				}
+			},
+
+			mall_feri_suitx = {
+				text={"{C:white,B:1}X#1#"}
 			}
 		},
 	},

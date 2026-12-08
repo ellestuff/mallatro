@@ -86,10 +86,12 @@ return {
 			res_mall_sarah = {
 				name = 'Sarah',
 				text = {
-					"{V:1}#1#{} act as {C:attention}#2#s{}",
-					"instead of its actual",
-					"rank during scoring",
-					"Use to {C:attention}Edit",
+					"{V:1}#1#{} act as {C:attention}#2#s{} and",
+					"{C:attention}#2#s{} act as {V:1}#1#{}",
+					"instead of their actual",
+					"rank/suit {C:attention}during{} scoring,",
+					"Use to {C:attention}edit{}, charge",
+					"refills at end of round",
 					"{C:red}#3#{} hand size"
 				},
 				res_bio = {
@@ -222,8 +224,17 @@ return {
 			},
 
 			mall_chloe_wikipedia = {
-				
-
+				name="Balatro",
+				text={
+					"{C:attention}Balatro{C:blue,s:.6}[a]{} is a 2024 {C:blue}poker{}-themed {C:blue}roguelike deck-building game{} developed by solo",
+					"developer LocalThunk and published by Playstack. It was released for {C:blue}Nintendo",
+					"{C:blue}Switch{}, {C:blue}PlayStation 4{}, {C:blue}PlayStation 5{}, {C:blue}Windows{}, {C:blue}Xbox One{}, and {C:blue}Xbox Series X/S{} on",
+					"February 20, 2024, with a port to {C:blue}macOS{} on March 1. Ports for {C:blue}Android{} and {C:blue}iOS",
+					"were released on September 26, 2024. A dedicated {C:blue}Nintendo Switch 2{} version was",
+					"released on February 25, 2026. In the game, the player must score points by",
+					"playing {C:blue}poker hands{} from a starting {C:blue}52-card deck{}, with a limited number of hands",
+					"and discards each round."
+				}
 			}
 		},
 	},

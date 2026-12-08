@@ -21,11 +21,19 @@ function Mallatro.create_UIbox_sarah(card)
 				{ n = G.UIT.C, config = { align = "cm" }, nodes = {{ n=G.UIT.O, config = {object = c} }}},
 				{ n = G.UIT.C, config = { padding = -.1}, nodes = {
 					{ n = G.UIT.C, config = { padding = .2 }, nodes = {
-						{ n = G.UIT.R, config = { colour= G.C.WHITE, r = 0.1, minh=.5, align = 'cm' }, nodes = {
-							{ n = G.UIT.T, config = {ref_table = card.ability.extra, ref_value = "suit", scale = .3, colour = G.C.UI.TEXT_DARK, func='mall_sarah_uitext' }},
-							{ n = G.UIT.T, config = {text = ' act as ', scale = .3, colour = G.C.UI.TEXT_DARK }},
-							{ n = G.UIT.T, config = {ref_table = card.ability.extra, ref_value = "rank", scale = .3, colour = G.C.IMPORTANT }},
-							{ n = G.UIT.T, config = {text = 's', scale = .3, colour = G.C.IMPORTANT }}
+						{ n = G.UIT.R, config = { colour= G.C.WHITE, r = 0.1, minh=.5, align = 'cm', padding = .1 }, nodes = {
+							{ n = G.UIT.R, config = {}, nodes = {
+								{ n = G.UIT.T, config = {ref_table = card.ability.extra, ref_value = "suit", scale = .3, colour = G.C.UI.TEXT_DARK, func='mall_sarah_uitext' }},
+								{ n = G.UIT.T, config = {text = ' act as ', scale = .3, colour = G.C.UI.TEXT_DARK }},
+								{ n = G.UIT.T, config = {ref_table = card.ability.extra, ref_value = "rank", scale = .3, colour = G.C.IMPORTANT }},
+								{ n = G.UIT.T, config = {text = 's', scale = .3, colour = G.C.IMPORTANT }}
+							}},
+							{ n = G.UIT.R, config = {}, nodes = {
+								{ n = G.UIT.T, config = {ref_table = card.ability.extra, ref_value = "rank", scale = .3, colour = G.C.IMPORTANT }},
+								{ n = G.UIT.T, config = {text = 's', scale = .3, colour = G.C.IMPORTANT }},
+								{ n = G.UIT.T, config = {text = ' act as ', scale = .3, colour = G.C.UI.TEXT_DARK }},
+								{ n = G.UIT.T, config = {ref_table = card.ability.extra, ref_value = "suit", scale = .3, colour = G.C.UI.TEXT_DARK, func='mall_sarah_uitext' }}
+							}},
 						}},
 						-- create_option_cycle({opt_callback = "mall_sarah_uisuit",
 						-- 	options = SMODS.Suit.obj_buffer,
@@ -100,7 +108,7 @@ end
 Mallatro.Resident {
 	key = 'sarah',
 	pos = { x = 2, y = 1 },
-	config = { res_active = {max=5}, extra = { suit = 'Spades', rank = 'Ace', h_size = -2 } },
+	config = { res_active = {max=1,round=true}, extra = { suit = 'Spades', rank = 'Ace', h_size = -2 } },
 	loc_vars = function(self, info_queue, card)
 		return { vars = {
 			card.ability.extra.suit,
@@ -145,15 +153,28 @@ function Card:get_id()
 	if not sarah_bypass and not during_hand_calc then
 		local r
 		-- Sarah
-		if next(SMODS.find_card('res_mall_sarah')) then
-			for i,v in ipairs(SMODS.find_card('res_mall_sarah')) do
-				if self:is_suit(v.ability.extra.suit) then
-					r = SMODS.Ranks[v.ability.extra.rank].id
-				end
+		for i,v in ipairs(SMODS.find_card('res_mall_sarah')) do
+			if self:is_suit(v.ability.extra.suit) then
+				r = SMODS.Ranks[v.ability.extra.rank].id
 			end
 		end
 		
 		return r or gid_hook(self)
 	end
 	return gid_hook(self)
+end
+
+local is_hook = Card.is_suit
+function Card:is_suit(suit,...)
+	if not during_hand_calc then
+		-- Sarah
+		for i,v in ipairs(SMODS.find_card('res_mall_sarah')) do
+			if SMODS.Ranks[v.ability.extra.rank].id==Mallatro.sarah_get_id(self) then
+				return v.ability.extra.suit == suit
+			end
+		end
+		
+		return is_hook(self,suit,...)
+	end
+	return is_hook(self,suit,...)
 end

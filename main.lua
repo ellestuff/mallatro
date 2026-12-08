@@ -35,6 +35,7 @@ for _, v in ipairs{ -- Residents
 	"sophie",
 	"41",
 	"feri",
+	"drago",
 } do
 	assert(SMODS.load_file("content/residents/"..v..".lua"))()
 end

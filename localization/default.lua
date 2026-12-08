@@ -89,7 +89,8 @@ return {
 					"{V:1}#1#{} act as {C:attention}#2#s{}",
 					"instead of its actual",
 					"rank during scoring",
-					"Use to {C:attention}Edit"
+					"Use to {C:attention}Edit",
+					"{C:red}#3#{} hand size"
 				},
 				res_bio = {
 					"{C:res_set_canon}The Mall{}'s smartest mind and",
@@ -154,6 +155,16 @@ return {
 					"tenseness should be expected."
 				}
 			},
+			res_mall_drago = {
+				name = 'Drago',
+				text = {
+					"Use to {C:green}reroll{} all held",
+					"{C:attention}consumables{} into other",
+					"cards of the same {C:attention}set",
+					"{C:attention}#1#{} consumable slot",
+					"{C:red}#2#{} Joker slot"
+				}
+			},
 		},
 		Joker = {
 			j_mall_charging_cable = {
@@ -208,6 +219,11 @@ return {
 
 			mall_feri_suitx = {
 				text={"{C:white,B:1}X#1#"}
+			},
+
+			mall_chloe_wikipedia = {
+				
+
 			}
 		},
 	},

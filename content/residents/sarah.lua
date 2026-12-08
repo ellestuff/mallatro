@@ -100,11 +100,12 @@ end
 Mallatro.Resident {
 	key = 'sarah',
 	pos = { x = 2, y = 1 },
-	config = { res_active = {max=6}, extra = { suit = 'Spades', rank = 'Ace' } },
+	config = { res_active = {max=5}, extra = { suit = 'Spades', rank = 'Ace', h_size = -2 } },
 	loc_vars = function(self, info_queue, card)
 		return { vars = {
 			card.ability.extra.suit,
 			card.ability.extra.rank,
+			SMODS.signed(card.ability.extra.h_size),
 			colours = {
 				G.C.SUITS[card.ability.extra.suit]
 			}
@@ -112,6 +113,12 @@ Mallatro.Resident {
 	end,
 	res_active = function(self,card) G.FUNCS.overlay_menu({ definition = Mallatro.create_UIbox_sarah(card) }) end,
 	colour = HEX("81cefd"),
+	add_to_deck = function(self, card, from_debuff)
+        G.hand:change_size(card.ability.extra.h_size)
+    end,
+    remove_from_deck = function(self, card, from_debuff)
+        G.hand:change_size(-card.ability.extra.h_size)
+    end
 }
 
 -- Get actual ID, for use in Mint

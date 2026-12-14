@@ -294,7 +294,7 @@ function Mallatro.create_UIBox_your_collection_residents(page)
 				cycle_shoulders = true,
 				opt_callback = 'SMODS_card_collection_page',
 				current_option = 1,
-				colour = G.ACTIVE_MOD_UI and (G.ACTIVE_MOD_UI.ui_config or {}).collection_option_cycle_colour or G.C.RED,
+				colour = Mallatro.resident_sets[Mallatro.collection_set].colour or G.C.RED,
 				no_pips = true,
 				focus_args = {snap_to = true, nav = 'wide'}
 		}}} or nil

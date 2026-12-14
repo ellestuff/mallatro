@@ -49,3 +49,22 @@ function G.FUNCS.use_card(e)
 	uc_hook(e)
 	check_for_unlock{type='mall_use_consumable',card=e.config.ref_table}
 end
+
+-- add certain unlock-related variables to the run
+local igo_hook = Game.init_game_object
+function Game:init_game_object()
+	local g = igo_hook(self)
+
+	if not G.P_CENTERS.res_mall_sophie.unlocked then
+		g.mall_timer = 0
+	end
+	g.mall_rerolls = 0
+	return g
+end
+
+local rs_hook = G.FUNCS.reroll_shop
+function G.FUNCS.reroll_shop(e)
+	rs_hook(e)
+	G.GAME.mall_rerolls = G.GAME.mall_rerolls + 1
+	check_for_unlock{type='mall_reroll'}
+end

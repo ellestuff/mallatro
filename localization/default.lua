@@ -194,7 +194,7 @@ return {
 					"Rerolls cost {C:money}$#2#{} more"
 				},
 				unlock = {
-					"Use {C:attention,E:1}#1#{} consumables",
+					"Reroll {C:attention,E:1}#1#{} times",
 					"in a single run"
 				}
 			},

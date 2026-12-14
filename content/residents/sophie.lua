@@ -267,16 +267,6 @@ SMODS.SpriteStep {
 	end
 }
 
-local igo_hook = Game.init_game_object
-function Game:init_game_object()
-	local g = igo_hook(self)
-
-	if not G.P_CENTERS.res_mall_sophie.unlocked then
-		g.mall_timer = 0
-	end
-	return g
-end
-
 G.E_MANAGER:add_event(Event{func=function()
 	local uh = love.update
 	function love.update(dt)

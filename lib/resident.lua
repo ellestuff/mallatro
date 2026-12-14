@@ -50,7 +50,6 @@ function Card:set_ability(...)
 	end
 end
 
-
 function Mallatro.ResidentSet(t)
 	Mallatro.resident_sets[t.key] = t
 	Mallatro.resident_sets_ordered[#Mallatro.resident_sets_ordered+1] = t
@@ -70,7 +69,7 @@ Mallatro.ResidentSet{
 
 Mallatro.ResidentSet{
 	key="cameo",
-	colour=HEX("a86de2"),
+	colour=HEX("92c2f5"),
 	badge_key = 'k_mall_visitor'
 }
 
@@ -139,7 +138,7 @@ SMODS.RunSelectPage{
 function Mallatro.custom_collection_tabs.residents()
 	local tally = 0
 	for _, v in pairs(G.P_CENTER_POOLS.mall_Resident) do
-		tally = tally + (v.discovered and 1 or 0)
+		tally = tally + (v.unlocked and v.discovered and 1 or 0)
 	end
 	return UIBox_button{
 		button = "mall_your_collection_residents",
@@ -286,6 +285,7 @@ function Mallatro.create_UIBox_your_collection_residents(page)
 				ref_table=rt,
 				ref_value="v",
 				align = "cl",
+				colour = Mallatro.resident_sets[Mallatro.collection_set].colour or G.C.RED
 		}),
 		(cards_per_page < #pool) and {n=G.UIT.R, config={w = 6,align = "cm"}, nodes={
 			create_option_cycle{
@@ -322,8 +322,8 @@ function Mallatro.create_UIBox_your_collection_residents(page)
 end
 
 function G.FUNCS.mall_collection_set(e)
-	print(e)
-	test_table = e
+	--print(e)
+	--test_table = e
 	local rt = e.config.args_table.ref_table
 	for i, v in ipairs(Mallatro.resident_sets_ordered) do -- Get resident set from localized name
 		if localize("mall_res_set_"..v.key)==rt.v then Mallatro.collection_set = v.key end

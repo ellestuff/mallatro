@@ -1,3 +1,4 @@
+local unlock_timer = 30
 Mallatro.Resident{
 	key="sophie",
 	--colour = HEX("fcab66"),
@@ -7,6 +8,9 @@ Mallatro.Resident{
 	loc_vars = function(self,info_queue,card)
 		info_queue[#info_queue+1] = G.P_CENTERS.e_mall_burnt
 		return {vars={card.ability.extra.timer_def,card.ability.extra.ante_scaling}}
+	end,
+	locked_loc_vars = function(self,info_queue,card)
+		return {vars={unlock_timer}}
 	end,
 	res_can_active = function(self,card)
 		return G.STATE == G.STATES.SELECTING_HAND and #SMODS.Edition:get_edition_cards(G.hand, true)>0
@@ -88,6 +92,10 @@ Mallatro.Resident{
 	remove_from_deck = function(self, card, from_debuff)
 		G.GAME.starting_params.ante_scaling = G.GAME.starting_params.ante_scaling/card.ability.extra.ante_scaling
 	end,
+	check_for_unlock = function(self, args)
+		return args.type == "win" and G.GAME.mall_timer<unlock_timer*60
+	end,
+	unlocked = false
 }
 
 function Mallatro.do_sophie_timer()
@@ -259,10 +267,20 @@ SMODS.SpriteStep {
 	end
 }
 
--- reminder for future self:
---		- sophie is basically the addict
---		- burns give X2 mult for this hand only but X0.5 if held in hand and -5s when discarded
---		- 60s timer that doubles in speed when using her ability
---		- plays a random high card if you run out of time
---		- ability fully recharges at start of hand
---		- X2 base blind size >:3
+local igo_hook = Game.init_game_object
+function Game:init_game_object()
+	local g = igo_hook(self)
+
+	if not G.P_CENTERS.res_mall_sophie.unlocked then
+		g.mall_timer = 0
+	end
+	return g
+end
+
+G.E_MANAGER:add_event(Event{func=function()
+	local uh = love.update
+	function love.update(dt)
+		uh(dt)
+		if G.GAME.mall_timer then G.GAME.mall_timer = G.GAME.mall_timer + dt end
+	end
+return true end})

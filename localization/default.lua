@@ -85,7 +85,7 @@ return {
 				unlock = {
 					"Win a {T:res_mall_furry,C:res_mall_furry}Furry{} run",
 					"with at least {E:1,C:attention}#1#",
-                    "cards in your deck"
+					"cards in your deck"
 				}
 			},
 			res_mall_sarah = {
@@ -120,6 +120,10 @@ return {
 					"to a random held card",
 					"but {C:red}speed up{} the {attention}timer",
 					"{C:red}X#2#{} base Blind size"
+				},
+				unlock = {
+					"Win a run in",
+					"under {E:1,C:attention}#1#{} minutes"
 				}
 			},
 			res_mall_p41 = {
@@ -160,6 +164,11 @@ return {
 					"though when you have so",
 					"much on your plate, a little",
 					"tenseness should be expected."
+				},
+				unlock = {
+					"Have a deck containing",
+					"cards of only {C:attention}one{} suit",
+					"{s:.8,C:attention}Erratic{s:.8} and {s:.8,C:attention}Checkered{s:.8} excluded"
 				}
 			},
 			res_mall_drago = {
@@ -170,6 +179,23 @@ return {
 					"cards of the same {C:attention}set",
 					"{C:attention}#1#{} consumable slot",
 					"{C:red}#2#{} Joker slot"
+				},
+				unlock = {
+					"Use {C:attention,E:1}#1#{} consumables",
+					"in a single run"
+				}
+			},
+			res_mall_marie = {
+				name = 'Marie',
+				text = {
+					"Jokers and Consumables in",
+					"the Shop {C:attention}cycle{} between",
+					"{C:attention}#1#{} different cards",
+					"Rerolls cost {C:money}$#2#{} more"
+				},
+				unlock = {
+					"Use {C:attention,E:1}#1#{} consumables",
+					"in a single run"
 				}
 			},
 		},

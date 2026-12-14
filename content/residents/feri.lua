@@ -1,3 +1,8 @@
+Mallatro.feri_unlock_exclude = {
+	b_checkered=true,
+	b_erratic=true
+}
+
 Mallatro.Resident{
 	key="feri",
 	colour = HEX("ff6cf4"),
@@ -34,5 +39,16 @@ Mallatro.Resident{
 	end,
 	update = function(self,card,dt)
 		if G.hand then card.ability.res_active.cost = #G.hand.highlighted end
-	end
+	end,
+	check_for_unlock = function(self, args)
+		if args.type == 'modify_deck' and G.GAME.round and G.GAME.round>0 and #G.playing_cards>0 and not Mallatro.feri_unlock_exclude[G.GAME.selected_back.effect.center.key] then
+			local suit = G.playing_cards[1].config.card.suit
+			for _, playing_card in ipairs(G.playing_cards or {}) do
+				if playing_card:is_suit(suit) then return false end
+			end
+			return true
+		end
+		return false
+	end,
+	unlocked = false
 }

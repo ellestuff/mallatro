@@ -1,3 +1,4 @@
+local target = 20
 Mallatro.Resident{
 	key="drago",
 	colour = HEX("c287d1"),
@@ -8,8 +9,9 @@ Mallatro.Resident{
 		return {vars={
 			SMODS.signed(card.ability.extra.cons),
 			SMODS.signed(card.ability.extra.joker_slots),
-	}}
-	end,
+	}}end,
+	locked_loc_vars = function(self,info_queue,card)
+		return {vars={target}}end,
 	res_can_active = function(self,card)
 		return #G.consumeables.cards > 0
 	end,
@@ -30,6 +32,16 @@ Mallatro.Resident{
 			return true end})
 		end
 		card:juice_up()
-	end
-
+	end,
+	check_for_unlock = function(self,args)
+		if args.type ~= 'mall_use_consumable' then
+			local count = 0
+			for _,v in pairs(G.GAME.consumeable_usage) do
+				count = count + v.count
+			end
+			return count >= target
+		end
+		return false
+	end,
+	unlocked = false
 }

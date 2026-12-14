@@ -32,5 +32,9 @@ Mallatro.Resident{
 	update = function(self,card,dt)
 		if G.hand then card.ability.res_active.cost = #G.hand.highlighted end
 	end,
-	--unlocked = false
+	check_for_unlock = function(self, args)
+		return args.type == "win" and #SMODS.find_card('res_mall_furry')>0 and #G.playing_cards>=unlock_cards
+	end,
+	unlocked = false
 }
+

@@ -81,6 +81,11 @@ return {
 					"a return, with her own full",
 					"body and the freedom to",
 					"be unapologetically herself."
+				},
+				unlock = {
+					"Win a {T:res_mall_furry,C:res_mall_furry}Furry{} run",
+					"with at least {E:1,C:attention}#1#",
+                    "cards in your deck"
 				}
 			},
 			res_mall_sarah = {

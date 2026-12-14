@@ -2,7 +2,9 @@ Mallatro.Resident = SMODS.Center:extend{
 	unlocked = true,
 	discovered = true,
 	atlas = "mall_residents",
-	pos = { x = 0, y = 0 },
+	pos = {x=0,y=0},
+	locked_atlas = "mall_res_locked",
+	locked_pos = {x=0,y=0},
 	cost = 0,
 	config = {},
 	blueprint_compat = true,
@@ -14,15 +16,6 @@ Mallatro.Resident = SMODS.Center:extend{
 		G.P_CENTER_POOLS[self.set] = {}
 	end,
 	set_card_type_badge = function(self, card, badges)
-		--[[if card.ability.res_active then
-			local bar = create_badge("",
-				G.C.BLACK, G.C.WHITE,.8)
-			print(bar.nodes[1])
-			bar.nodes[1].nodes = nil
-			bar.nodes[1].config.card = card
-			bar.nodes[1].config.shader = "mall_active"
-			badges[#badges + 1] = bar
-		end]]
 		local set = Mallatro.resident_sets[self.res_set]
 		badges[#badges + 1] = create_badge(localize(self.res_badge_key or set.badge_key or 'k_mall_resident'),
 			not Mallatro.card_obscured(card) and self.colour or get_type_colour(card.config.center or card.config, card), G.C.WHITE,1.2)
@@ -158,7 +151,8 @@ function Mallatro.custom_collection_tabs.residents()
 end
 
 Mallatro.collection_set = "all"
-function Mallatro.create_UIBox_your_collection_residents()
+function Mallatro.create_UIBox_your_collection_residents(page)
+
 
 	local pool = {}
 	if Mallatro.collection_set=="all" then
@@ -180,6 +174,8 @@ function Mallatro.create_UIBox_your_collection_residents()
 	for i = 1, math.ceil(#pool/cards_per_page) do
 		table.insert(options, localize('k_page')..' '..tostring(i)..'/'..tostring(math.ceil(#pool/cards_per_page)))
 	end
+
+	page = math.min(math.ceil(#pool/cards_per_page),(page or 1))
 
 	G.your_collection = {}
 	local get_collection_page = function(page, parent)
@@ -204,7 +200,8 @@ function Mallatro.create_UIBox_your_collection_residents()
 				if center then
 					local card = Card(c.T.x + c.T.w/2, c.T.y, G.CARD_W, G.CARD_H, G.P_CARDS.empty, center)
 					
-					local loc_vars = center.loc_vars and center:loc_vars({},card) or {}
+					local locked = not center.unlocked
+					local loc_vars = center.loc_vars and center[locked and center.locked_loc_vars and 'locked_loc_vars' or 'loc_vars'](center,{},card) or {}
 
 					local name_key = loc_vars and loc_vars.key or center.key
 					local bio_key = loc_vars and loc_vars.bio_key or center.key
@@ -216,7 +213,9 @@ function Mallatro.create_UIBox_your_collection_residents()
 						end
 					end
 					
-					if not disc then
+					if locked then
+						name_key = "locked"
+					elseif not disc then
 						name_key = "undiscovered"
 						bio_key = center.resident_collection_share and "undiscovered_plural" or "undiscovered"
 					elseif not (G.localization.descriptions.mall_Resident[center.key] and G.localization.descriptions.mall_Resident[center.key].res_bio) then
@@ -225,11 +224,11 @@ function Mallatro.create_UIBox_your_collection_residents()
 					end
 
 					local bio = {}
-					localize({type="res_bio", set="mall_Resident", key=bio_key, nodes=bio, default_col=G.C.UI.TEXT_LIGHT, vars = loc_vars.vars})
+					localize({type=locked and "unlocks" or "res_bio", set="mall_Resident", key=bio_key, nodes=bio, default_col=G.C.UI.TEXT_LIGHT, vars = loc_vars.vars})
 					for _, line in ipairs(bio) do bio_lines[#bio_lines+1] = {n = G.UIT.R, config = {align = "cl"}, nodes = line} end
 					
 					local bt = {}
-					localize({type = 'name', key = bio_key == "shame" and "shame" or (G.localization.descriptions.mall_Resident[bio_key].name and bio_key or name_key), set = 'mall_Resident', nodes = bio_title, vars = loc_vars.vars})
+					localize({type = 'name', key = locked and 'locked' or bio_key == "shame" and "shame" or (G.localization.descriptions.mall_Resident[bio_key].name and bio_key or name_key), set = locked and 'Other' or 'mall_Resident', nodes = bio_title, vars = loc_vars.vars})
 					for _, line in ipairs(bio_title) do bt[#bt+1] = {n = G.UIT.R, config = {align = "cl"}, nodes = line} end
 					bio_title = bt
 
@@ -314,7 +313,7 @@ function Mallatro.create_UIBox_your_collection_residents()
 					n = G.UIT.O,
 					config = {
 						id = "residents_content",
-						object = get_collection_page(1,nil)
+						object = get_collection_page(page,nil)
 					}
 				}
 			}},
@@ -323,18 +322,20 @@ function Mallatro.create_UIBox_your_collection_residents()
 end
 
 function G.FUNCS.mall_collection_set(e)
+	print(e)
+	test_table = e
 	local rt = e.config.args_table.ref_table
 	for i, v in ipairs(Mallatro.resident_sets_ordered) do -- Get resident set from localized name
 		if localize("mall_res_set_"..v.key)==rt.v then Mallatro.collection_set = v.key end
 	end
 	G.E_MANAGER:add_event(Event{func=function()
-		G.FUNCS.overlay_menu{config={offset={x=0,y=0}},definition = Mallatro.create_UIBox_your_collection_residents()}
+		G.FUNCS.overlay_menu{config={offset={x=0,y=0}},definition = Mallatro.create_UIBox_your_collection_residents(1)}
 	return true end})
 end
 
 function G.FUNCS.mall_your_collection_residents()
 	G.SETTINGS.paused = true
-	G.FUNCS.overlay_menu{definition = Mallatro.create_UIBox_your_collection_residents()}
+	G.FUNCS.overlay_menu{definition = Mallatro.create_UIBox_your_collection_residents(1)}
 end
 
 local achook = CardArea.align_cards
@@ -388,6 +389,28 @@ function localize(args, misc_cat)
 	end
 	return localize_ref(args, misc_cat)
 end
+
+local shader = love.graphics.newShader(SMODS.NFS.newFileData(SMODS.current_mod.path ..
+	"assets/shaders/locked.fs"):getString())
+SMODS.SpriteStep {
+	key = "locked",
+	func = function(self, image, quad, sprite)
+		local s = shader
+		love.graphics.setShader(s)
+		
+		local w,h = quad:getTextureDimensions()
+		local sw,sh = quad:getViewport()
+
+		s:send("offset", {w,h,sw,sh})
+		s:send("time", G.TIMERS.REAL)
+		--s:send("size", {sprite.scale.x,sprite.scale.y})
+
+		love.graphics.draw(image,quad,0,0)
+	end,
+	should_apply = function(self, sprite)
+		return sprite.atlas == G.ASSET_ATLAS.mall_res_locked
+	end
+}
 --#endregion
 
 --#region Active abilities

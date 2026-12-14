@@ -1,11 +1,15 @@
+local unlock_cards = 30
 Mallatro.Resident{
 	key="cheshire",
-	--colour = HEX("fcab66"),
+	colour = HEX("a57abf"),
 	res_set = "canon",
 	pos = {x=3,y=1},
 	config = {res_active = {max=3,charges=0,cost=0,gain=.5}, extra={discards=-1}},
 	loc_vars = function(self,info_queue,card)
 		return {vars={SMODS.signed(card.ability.extra.discards)}}
+	end,
+	locked_loc_vars = function(self,info_queue,card)
+		return {vars={unlock_cards}}
 	end,
 	res_can_active = function(self,card)
 		return #G.hand.highlighted > 0
@@ -27,5 +31,6 @@ Mallatro.Resident{
 	end,
 	update = function(self,card,dt)
 		if G.hand then card.ability.res_active.cost = #G.hand.highlighted end
-	end
+	end,
+	--unlocked = false
 }

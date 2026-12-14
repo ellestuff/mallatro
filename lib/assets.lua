@@ -16,6 +16,7 @@ for _, v in ipairs({
 	"residents",
 	"jokers",
 	"consumables",
+	"res_locked"
 }) do
 	SMODS.Atlas{key=v, path=v..".png", px=71, py=95}
 end

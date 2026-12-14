@@ -3,6 +3,7 @@ local caption = '{C:elle,s:0.7,E:1}'
 
 return {
 	descriptions = {
+		
 		mall_Resident = {
 			-- Bio stuff :)
 			undiscovered = {
@@ -239,6 +240,15 @@ return {
 				}
 			}
 		},
+		Back = {
+			b_mall_mall = {
+				name="Mall Deck",
+				text={
+					"Start with {C:attention}2{} residents",
+					"{C:red}X#1#{} base Blind size",
+				},
+			},
+		},
 		Other = {
 			undiscovered_mall_resident = {
 				name="Not Discovered",
@@ -284,6 +294,8 @@ return {
 
 			run_select_mall_residents = "Select Resident",
 			run_select_mall_residents_random = "Random Resident",
+			run_select_mall_residents_plural = "Select Residents",
+			run_select_mall_residents_plural_random = "Random Residents",
 		}
 	}
 }

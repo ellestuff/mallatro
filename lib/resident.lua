@@ -105,6 +105,10 @@ function Game:start_run(args, ...)
 	cons_t2.w = cons_t2.w - 1
 end
 
+function Mallatro.plural_residents()
+	return SMODS.RunSelect.Setup.choices.deck_choice == 'b_mall_mall'
+end
+
 SMODS.RunSelectPage{
 	key = "residents",
 	page = 2,
@@ -131,6 +135,51 @@ SMODS.RunSelectPage{
 	no_remove = true,
 	set_default = function(self, choice)
 		return choice or "res_mall_chloe"
+	end,
+	optional = function(self) return not Mallatro.plural_residents() end
+}
+
+SMODS.RunSelectPage{ -- select multiple residents, for Mall deck
+	key = "residents_plural",
+	page = 2,
+	selection_limit = 2,
+	automatic_preview = true,
+	can_continue = function(self)
+		local c = 0
+		for _, _ in pairs(SMODS.RunSelect.Setup.choices.mall_residents_plural) do
+			c = c + 1
+		end
+		return c==2
+	end,
+	generate_pool = function(self)
+		local pool = {}
+		for i, v in ipairs(G.P_CENTER_POOLS.mall_Resident) do
+			if not v.no_run_select then pool[#pool+1] = v end
+		end
+		return pool
+	end,
+	start_run = function(self, choice)
+		G.E_MANAGER:add_event(Event({
+			trigger = 'after',
+			func = function()
+				for k, _ in pairs(choice) do
+					local c = SMODS.add_card({key = k, skip_materialize = true, area=G.mall_resident_area})
+					c:start_materialize()
+				end
+		return true end }))
+	end,
+	random_select = false, -- figure out later
+	type = "mall_Resident",
+	no_remove = false,
+	set_default = function(self, choice)
+		return choice or {}
+	end,
+	optional = function(self) return Mallatro.plural_residents() end,
+	selected_text = function(self, selection)
+		if #selection == 0 then
+			return localize('run_select_mall_residents_plural')
+		end
+		return "test"
 	end
 }
 

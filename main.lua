@@ -45,6 +45,7 @@ end
 for _, v in ipairs{ -- Other content
 	"consumables",
 	"jokers",
+	"deck",
 } do
 	assert(SMODS.load_file("content/"..v..".lua"))()
 end

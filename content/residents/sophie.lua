@@ -122,10 +122,10 @@ function Mallatro.create_sophie_timer_ui(card)
 			}}
 		},
 		config = {
-			align = 'tm',
-			major = G.ROOM_ATTACH,
-			parent = G.ROOM_ATTACH,
-			offset = { x = 0, y = 3.2 }
+			align = 'bm',
+			major = G.jokers,
+			parent = G.jokers,
+			offset = { x = 0, y = .2 }
 		}
 	}
 end

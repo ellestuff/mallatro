@@ -181,6 +181,16 @@ return {
 					"{C:attention}#1#{} consumable slot",
 					"{C:red}#2#{} Joker slot"
 				},
+				res_bio = {
+					"The owner of a alleged {C:attention}magic",
+					"shop known as {C:attention}Mageporium{}, {C:res_mall_drago}Drago",
+					"isn't looking to do much in life,",
+					"just make a profit and live.",
+					" ",
+					"Lately though, her dreams have",
+					"gotten {C:res_set_canon}weirder{}. It's probably not",
+					"much to worry about though..."
+				},
 				unlock = {
 					"Use {C:attention,E:1}#1#{} consumables",
 					"in a single run"

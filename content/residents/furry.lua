@@ -20,6 +20,21 @@ Mallatro.Resident{
 					card.ability.extra.xmult = card.ability.extra.xmult + card.ability.extra.xmult_mod
 				--return true end}))
 
+				if math.random(10)==1 then -- intentionally not pseudorandom, as it's an animation easter egg, rather than seeded
+					G.E_MANAGER:add_event(Event{func=function()
+						card.children.center:set_sprite_pos{x=2,y=0}
+						G.E_MANAGER:add_event(Event{
+							blockable = false,
+							blocking = false,
+							delay = .7,
+							trigger = "after",
+							timer = "REAL",
+							func=function()
+								card.children.center:set_sprite_pos(self.pos)
+						return true end})
+					return true end})
+				end
+				
 				return {
 					message = localize("k_upgrade_ex"),
 					sound = "slice1"

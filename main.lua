@@ -65,9 +65,11 @@ function Mallatro.data.custom_collection_tabs()
 end
 
 function Mallatro.data.calculate(self,context)
-	for _, card in ipairs(G.mall_resident_area.cards) do
-		if card.ability.res_active and (card.ability.res_active.round and (context.main_eval and context.end_of_round) or (not card.ability.res_active.round and context.after)) then
-			Mallatro.ease_charges(card,card.ability.res_active.gain)
+	if G.mall_resident_area then
+		for _, card in ipairs(G.mall_resident_area.cards) do
+			if card.ability.res_active and (card.ability.res_active.round and (context.main_eval and context.end_of_round) or (not card.ability.res_active.round and context.after)) then
+				Mallatro.ease_charges(card,card.ability.res_active.gain)
+			end
 		end
 	end
 end

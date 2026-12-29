@@ -107,7 +107,7 @@ end
 
 Mallatro.Resident {
 	key = 'sarah',
-	pos = { x = 2, y = 1 },
+	pos = {x=1,y=1},
 	config = { res_active = {max=1,round=true}, extra = { suit = 'Spades', rank = 'Ace', h_size = -1 } },
 	loc_vars = function(self, info_queue, card)
 		return { vars = {

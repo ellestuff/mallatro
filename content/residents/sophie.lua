@@ -3,7 +3,7 @@ Mallatro.Resident{
 	key="sophie",
 	--colour = HEX("fcab66"),
 	res_set = "canon",
-	pos = {x=0,y=2},
+	pos = {x=3,y=1},
 	config = {res_active = {max=3,charges=3,cost=1,gain=3}, extra={timer_def = 90, timer = 90, timer_rate = 1, ante_scaling=2}},
 	loc_vars = function(self,info_queue,card)
 		info_queue[#info_queue+1] = G.P_CENTERS.e_mall_burnt

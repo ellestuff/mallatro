@@ -3,7 +3,7 @@ Mallatro.Resident{
 	res_set = "canon",
 	colour = HEX("81cefd"),
 	config = { extra = {count = 2, targets = {}, slots=-2 }},
-	pos = {x=1,y=1},
+	pos = {x=2,y=1},
 	loc_vars = function(self, info_queue, card)
 		local ret = { vars = { "#", card.ability.extra.count, SMODS.signed(card.ability.extra.slots) }}
 

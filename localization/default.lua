@@ -136,14 +136,16 @@ return {
 					"{C:red}#3#{} Joker slots"
 				},
 				res_bio = {
-					"The experiments to create",
-					"{C:res_mall_chloe}Chloe{}'s tail were repurposed",
-					"from experiments aiming to",
-					"create artificial {C:mall_Resident}Residents{}.",
+					"The experiments to create {C:res_mall_chloe}Chloe{}'s tail",
+					"were repurposed from experiments",
+					"aiming to create artificial {C:mall_Resident}Residents{}.",
 					" ",
-					"This {C:res_mall_p41}Prototype{} marks the",
-					"point when the experiments",
-					"pivoted towards making a tail."
+					"This {C:res_mall_p41}Prototype{} marks the point when",
+					"the experiments pivoted towards",
+					"making a tail.",
+					" ",
+					"...Also, {C:res_mall_chloe}Chloe{} eventually adopted her",
+					"as her daughter."
 				}
 			},
 			res_mall_feri = {

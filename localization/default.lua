@@ -211,6 +211,24 @@ return {
 					"in a single run"
 				}
 			},
+			res_mall_riqa = {
+				name = 'Riqa',
+				text = {
+					"#1#s timer"
+				},
+				res_bio = {
+					"One day, {C:res_mall_riqa}Riqa{} decided to set her sights",
+					"on a single goal: become a robotgirl.",
+					"This led it and its girlfriend, {V:1}Tsen{},",
+					"to design her {C:attention}visor{}. It allows a",
+					"computer to interface with her {C:attention}brain{},",
+					"effectively becoming a part of it.",
+					" ",
+					"She also has a {C:attention}massive hammer{}. And 4",
+					"arms. And a snake tail instead of legs.",
+					"It's a lot of things."
+				}
+			}
 		},
 		Joker = {
 			j_mall_charging_cable = {
@@ -243,8 +261,8 @@ return {
 			}
 		},
 		Spectral = {
-			c_mall_overcharged = {
-				name = "Overcharged",
+			c_mall_rejuvenation = {
+				name = "Rejuvenation",
 				text = {
 					"{C:mall_Resident}Residents{} permanently",
 					"gain {C:attention}#1#{} max {C:green}charge",

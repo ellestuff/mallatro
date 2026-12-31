@@ -33,13 +33,13 @@ SMODS.Consumable{
 }
 
 SMODS.Consumable{
-	key = "overcharged",
+	key = "rejuvenation",
 	set = "Spectral",
 	atlas = "consumables",
 	pos = {x=1,y=0},
 	config = {extra = {charges = 1}},
 	loc_vars = function(self, info_queue, card)
-		return { vars = { SMODS.signed(card.ability.extra.charges), SMODS.signed(-(G.GAME.mall_overcharged_minus or 1)) } }
+		return { vars = { SMODS.signed(card.ability.extra.charges), SMODS.signed(-(G.GAME.mall_rejuvenation_minus or 1)) } }
 	end,
 	use = function(self, card, area, copier)
 		G.E_MANAGER:add_event(Event({
@@ -59,9 +59,9 @@ SMODS.Consumable{
 					}))
 				end
 
-				G.GAME.mall_overcharged_minus = G.GAME.mall_overcharged_minus or 1
-				G.hand:change_size(-G.GAME.mall_overcharged_minus)
-				G.GAME.mall_overcharged_minus = G.GAME.mall_overcharged_minus + 1
+				G.GAME.mall_rejuvenation_minus = G.GAME.mall_rejuvenation_minus or 1
+				G.hand:change_size(-G.GAME.mall_rejuvenation_minus)
+				G.GAME.mall_rejuvenation_minus = G.GAME.mall_rejuvenation_minus + 1
 
 				card:juice_up(0.3, 0.5)
 				play_sound('mall_charge_up')

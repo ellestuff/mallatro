@@ -17,7 +17,7 @@ Mallatro.Resident{
 	end,
 	res_active = function(self, card)
 		card.ability.extra.timer_rate = card.ability.extra.timer_rate*2
-		local c = card.children.mall_sophie_timer.definition.nodes[1].config.colour
+		local c = card.children.mall_timer.definition.nodes[1].config.colour
 		c[1] = G.C.RED[1]
 		c[2] = G.C.RED[2]
 		c[3] = G.C.RED[3]
@@ -33,11 +33,11 @@ Mallatro.Resident{
 	end,
 	update = function(self,card,dt)
 		local rdt = G.real_dt
-		card.ability.extra.timer_formatted = Mallatro.format_sophie_text(card.ability.extra.timer)
-		if Mallatro.do_sophie_timer() and not Mallatro.sophie_block then
+		card.ability.extra.timer_formatted = Mallatro.format_timer_text(card.ability.extra.timer)
+		if Mallatro.do_sophie_timer() and not Mallatro.timer_block then
 			card.ability.extra.timer = math.max(card.ability.extra.timer - rdt*card.ability.extra.timer_rate,0)
 			if card.ability.extra.timer == 0 then
-				Mallatro.sophie_block = true
+				Mallatro.timer_block = true
 				if #G.hand.highlighted == 0 then
 					G.hand:add_to_highlighted(pseudorandom_element(G.hand.cards,'mall_sophie_timeout'))
 				end
@@ -53,11 +53,11 @@ Mallatro.Resident{
 			G.E_MANAGER:add_event(Event{blocking=false,trigger="after",delay=.2,func=function()
 				if not G.GAME.blind.in_blind then return true end
 				if Mallatro.do_sophie_timer() then
-					local c = card.children.mall_sophie_timer.definition.nodes[1].config.colour
+					local c = card.children.mall_timer.definition.nodes[1].config.colour
 					c[1] = 1
 					c[2] = 1
 					c[3] = 1
-					Mallatro.sophie_block = false
+					Mallatro.timer_block = false
 					card.ability.extra.timer = card.ability.extra.timer_def
 					card.ability.extra.timer_rate = 1
 					G.E_MANAGER:add_event(Event({
@@ -77,7 +77,7 @@ Mallatro.Resident{
 			G.E_MANAGER:add_event(Event({
 				trigger = 'ease',
 				blockable = false,
-				ref_table = card.children.mall_sophie_timer.definition.nodes[1].config.colour,
+				ref_table = card.children.mall_timer.definition.nodes[1].config.colour,
 				ref_value = 4,
 				ease_to = 0,
 				delay = 0.2,
@@ -101,12 +101,15 @@ Mallatro.Resident{
 function Mallatro.do_sophie_timer()
 	return G.STATE == G.STATES.SELECTING_HAND or G.STATE == G.STATES.DRAW_TO_HAND
 end
+function Mallatro.do_riqa_timer()
+	return G.STATE == G.STATES.SHOP or G.STATE == G.STATES.SMODS_BOOSTER_OPENED or G.STATE == G.STATES.SMODS_REDEEM_VOUCHER
+end
 
-function Mallatro.format_sophie_text(amt)
+function Mallatro.format_timer_text(amt)
 	return string.format("%02d:%02d:%02d",math.floor(amt/60),math.floor(amt%60),math.floor((amt%1)*100))
 end
 
-function Mallatro.create_sophie_timer_ui(card)
+function Mallatro.create_sophie_timer_ui(card,func)
 	return UIBox{
 		definition = {
 			n = G.UIT.ROOT,
@@ -117,7 +120,7 @@ function Mallatro.create_sophie_timer_ui(card)
 					ref_table = card.ability.extra,
 					ref_value = "timer_formatted",
 					scale = .5,
-					colour = {1,1,1,Mallatro.do_sophie_timer() and 1 or 0}
+					colour = {1,1,1,func() and 1 or 0}
 				}
 			}}
 		},
@@ -130,15 +133,20 @@ function Mallatro.create_sophie_timer_ui(card)
 	}
 end
 
+Mallatro.timer_cards = {
+	res_mall_sophie = Mallatro.do_sophie_timer,
+	res_mall_riqa = Mallatro.do_riqa_timer
+}
+
 SMODS.DrawStep {
-	key = 'mall_sophie_timer',
+	key = 'mall_timer',
 	order = 10,
 	func = function(card, layer)
-		if card.children.mall_sophie_timer then
-			card.children.mall_sophie_timer:draw()
-			--print(card.children.mall_sophie_timer)
-		elseif card.config.center_key == "res_mall_sophie" and (card.area and card.area == G.mall_resident_area) then
-			card.children.mall_sophie_timer = Mallatro.create_sophie_timer_ui(card)
+		if card.children.mall_timer then
+			card.children.mall_timer:draw()
+			--print(card.children.mall_timer)
+		elseif Mallatro.timer_cards[card.config.center_key] and (card.area and card.area == G.mall_resident_area) then
+			card.children.mall_timer = Mallatro.create_sophie_timer_ui(card,Mallatro.timer_cards[card.config.center_key])
 		end
 	end
 }

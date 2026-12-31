@@ -154,6 +154,6 @@ SMODS.SpriteStep {
 	should_apply = function(self, sprite)
 		local card = sprite.parent or sprite.role.major
 		--return card and card.ability and card.ability.mall_statuses and card.ability.mall_statuses.st_mall_burnt
-		return card.config.center_key == 'c_mall_administrator'
+		return card and card.config and card.config.center_key == 'c_mall_administrator'
 	end
 }

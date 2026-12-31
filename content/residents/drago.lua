@@ -3,7 +3,7 @@ Mallatro.Resident{
 	key="drago",
 	colour = HEX("c287d1"),
 	res_set = "cameo",
-	pos = {x=4,y=0},
+	pos = {x=0,y=2},
 	config = {res_active = {max=5}, extra={cons=1,joker_slots=-1}},
 	loc_vars = function(self,info_queue,card)
 		return {vars={

@@ -7,7 +7,7 @@ Mallatro.Resident{
 	key="feri",
 	colour = HEX("ff6cf4"),
 	res_set = "cameo",
-	pos = {x=4,y=1},
+	pos = {x=1,y=2},
 	config = {res_active = {max=3,cost=1}, extra = {basex = .4,xmod=.2,suitx={}}},
 	loc_vars = function(self, info_queue, card) -- code by @eremel_ tyyy
 		local suit_elements = {}

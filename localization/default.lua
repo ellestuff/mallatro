@@ -26,7 +26,7 @@ return {
 				res_bio = {
 					"Pls add a bio.",
 					" ",
-					"Poke Elle with a pointy stick if",
+					"Poke elle. with a pointy stick if",
 					"this appears in a release build"
 				}
 			},
@@ -217,7 +217,7 @@ return {
 				name = 'Charging Cable',
 				text = {
 					"{C:mall_Resident}Residents{} gain {C:attention}+#1#{} full",
-					"bar of max {C:green}charge"
+					"bar of {C:green}max charge"
 				}
 			}
 		},
@@ -234,8 +234,8 @@ return {
 			}
 		},
 		Tarot = {
-			c_mall_charged = {
-				name = 'The Charged',
+			c_mall_battery = {
+				name = 'The Battery',
 				text = {
 					"Fully {C:green}charge{} the",
 					"held {C:mall_Resident}Resident"

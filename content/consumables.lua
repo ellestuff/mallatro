@@ -1,10 +1,9 @@
 SMODS.Consumable{
-	key = "charged",
+	key = "battery",
 	set = "Tarot",
 	atlas = "consumables",
 	pos = {x=0,y=0},
 	use = function(self, card, area, copier)
-		local editionless_jokers = SMODS.Edition:get_edition_cards(G.jokers, true)
 		G.E_MANAGER:add_event(Event({
 			trigger = 'after',
 			delay = 0.4,
@@ -43,7 +42,6 @@ SMODS.Consumable{
 		return { vars = { SMODS.signed(card.ability.extra.charges), SMODS.signed(-(G.GAME.mall_overcharged_minus or 1)) } }
 	end,
 	use = function(self, card, area, copier)
-		local editionless_jokers = SMODS.Edition:get_edition_cards(G.jokers, true)
 		G.E_MANAGER:add_event(Event({
 			trigger = 'after',
 			delay = 0.4,

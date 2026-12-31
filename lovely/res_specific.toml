@@ -12,7 +12,8 @@ pattern = '''{n=G.UIT.R, config={align = "cm", maxw = 1.3, minw = 1}, nodes={
 }}'''
 position = "before"
 payload = '''
-SMODS.find_card('res_mall_riqa') and {n=G.UIT.R, config={align = "cm", maxw = 1.3, minw = 1}, nodes={
+#SMODS.find_card('res_mall_riqa')>0 and {n=G.UIT.R, config={align = "cm", maxw = 1.3, minw = 1}, nodes={
+	{n=G.UIT.T, config={text = localize('mall_minus'), scale = 0.7, colour = G.C.WHITE, shadow = true}},
 	{n=G.UIT.T, config={ref_table = G.GAME.current_round, ref_value = 'reroll_cost', scale = 0.75, colour = G.C.WHITE, shadow = true}},
 	{n=G.UIT.T, config={text = localize('mall_s'), scale = 0.7, colour = G.C.WHITE, shadow = true}},
 }} or

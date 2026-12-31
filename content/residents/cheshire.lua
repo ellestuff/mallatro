@@ -35,6 +35,6 @@ Mallatro.Resident{
 	check_for_unlock = function(self, args)
 		return args.type == "win" and #SMODS.find_card('res_mall_furry')>0 and #G.playing_cards>=unlock_cards
 	end,
-	unlocked = false
+	unlocked = false,
 }
 

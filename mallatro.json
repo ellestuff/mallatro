@@ -2,13 +2,13 @@
 	"id": "mallatro",
 	"name": "Mallatro",
 	"author": ["slimestuff."],
-	"description": "This is what Balatro was missing, right?",
+	"description": "Adds a new card type based off mine and my friends' characters, introducing new ways to play the game.",
 	"prefix": "mall",
 	"badge_colour": "c287d1",
 	"dependencies": [
 		"Steamodded (>=26.1014.0~dev-c)"
 	],
 	"main_file": "main.lua",
-	"version": "1.0~rewrite",
+	"version": "1.0",
 	"icon_path": "modicon.png"
 }

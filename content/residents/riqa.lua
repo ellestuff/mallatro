@@ -13,6 +13,9 @@ Mallatro.Resident{
 		}
 		return {vars={card.ability.extra.timer_def,colours={HEX("8d88ff")}}}
 	end,
+	locked_loc_vars = function(self,info_queue,card)
+		return {vars={Mallatro.unlock_timer}}
+	end,
 	config = {extra={timer_def = 60, timer = 60, timer_rate = 1, reroll_cost = 5, reroll_mod = 2}},
 	update = function(self,card,dt)
 		local rdt = G.real_dt
@@ -28,17 +31,17 @@ Mallatro.Resident{
 				Mallatro.riqa_timer_block = true
 				
 				if G.STATE == G.STATES.SHOP then
-					print("Toggling Shop (no event)")
+					--print("Toggling Shop (no event)")
 					G.FUNCS.toggle_shop()
 				else
 					G.E_MANAGER:add_event(Event{trigger="after",func=function()
-						print("Skipping Booster")
+						--print("Skipping Booster")
 						if G.STATE == G.STATES.SMODS_BOOSTER_OPENED then
 							G.FUNCS.skip_booster()
 						end
 					return true end})
 					G.E_MANAGER:add_event(Event{trigger="after",func=function()
-						print("Toggling Shop")
+						--print("Toggling Shop")
 						G.FUNCS.toggle_shop()
 					return true end})
 				end
@@ -52,9 +55,9 @@ Mallatro.Resident{
 			card.ability.extra.timer = card.ability.extra.timer_def
 			card.ability.extra.timer_rate = 1
 			Mallatro.riqa_timer_block = true
-			print("TEST")
-			print(card.ability.extra.timer)
-			print(Mallatro.do_riqa_timer())
+			--print("TEST")
+			--print(card.ability.extra.timer)
+			--print(Mallatro.do_riqa_timer())
 			G.E_MANAGER:add_event(Event{blocking=false,trigger="after",delay=.2,func=function()
 				--if not G.GAME.blind.in_blind then return true end
 				if Mallatro.do_riqa_timer() then
@@ -92,6 +95,10 @@ Mallatro.Resident{
 	remove_from_deck = function(self, card, from_debuff)
 		G.GAME.round_resets.reroll_cost = G.GAME.round_resets.reroll_cost - card.ability.extra.reroll_cost
 	end,
+	check_for_unlock = function(self, args)
+		return args.type == "win" and G.GAME.mall_timer<Mallatro.unlock_timer*60
+	end,
+	unlocked = false
 }
 
 local crc_hook = calculate_reroll_cost

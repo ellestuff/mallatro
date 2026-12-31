@@ -17,7 +17,7 @@ Mallatro.Resident = SMODS.Center:extend{
 	end,
 	set_card_type_badge = function(self, card, badges)
 		local set = Mallatro.resident_sets[self.res_set]
-		badges[#badges + 1] = create_badge(localize(self.res_badge_key or set.badge_key or 'k_mall_resident'),
+		badges[#badges + 1] = create_badge(localize(card.config.mall_administrator and 'k_mall_admin' or self.res_badge_key or set.badge_key or 'k_mall_resident'),
 			not Mallatro.card_obscured(card) and self.colour or get_type_colour(card.config.center or card.config, card), G.C.WHITE,1.2)
 		badges[#badges + 1] = create_badge(localize('mall_res_set_'..self.res_set),
 			set.colour, G.C.WHITE,.8)
@@ -34,7 +34,13 @@ Mallatro.Resident = SMODS.Center:extend{
 	res_can_active = function(self,card)
 		return true
 	end,
-	res_active = function(self,card) end
+	res_active = function(self,card) end,
+	draw = function(self, card, layer)
+		if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
+			card.children.center:draw_shader(card.config.mall_administrator and 'booster' or 'dissolve', nil, card.config.mall_administrator and card.ARGS.send_to_shader or nil)
+		end
+	end,
+	on_admin = function(self,card) end
 }
 G.C.SET.mall_Resident = HEX("a86de2")
 G.C.SECONDARY_SET.mall_Resident = HEX("cd97ef")
@@ -136,7 +142,12 @@ SMODS.RunSelectPage{
 	set_default = function(self, choice)
 		return choice or "res_mall_chloe"
 	end,
-	optional = function(self) return not Mallatro.plural_residents() end
+	optional = function(self) return not Mallatro.plural_residents() end,
+	create_selection_card = function(self, key, index, area)
+		local card = SMODS.create_card{key=key,area=area}
+		card.sticker = get_joker_win_sticker(G.P_CENTERS[key])
+		return card
+	end
 }
 
 SMODS.RunSelectPage{ -- select multiple residents, for Mall deck
@@ -180,6 +191,11 @@ SMODS.RunSelectPage{ -- select multiple residents, for Mall deck
 			return localize('run_select_mall_residents_plural')
 		end
 		return "test"
+	end,
+	create_selection_card = function(self, key, index, area)
+		local card = SMODS.create_card{key=key,area=area}
+		card.sticker = get_joker_win_sticker(G.P_CENTERS[key])
+		return card
 	end
 }
 
@@ -200,8 +216,6 @@ end
 
 Mallatro.collection_set = "all"
 function Mallatro.create_UIBox_your_collection_residents(page)
-
-
 	local pool = {}
 	if Mallatro.collection_set=="all" then
 		for _, s in pairs(Mallatro.resident_sets_ordered) do
@@ -247,7 +261,8 @@ function Mallatro.create_UIBox_your_collection_residents(page)
 
 				if center then
 					local card = Card(c.T.x + c.T.w/2, c.T.y, G.CARD_W, G.CARD_H, G.P_CARDS.empty, center)
-					
+					card.sticker = get_joker_win_sticker(center)
+
 					local locked = not center.unlocked
 					local loc_vars = center.loc_vars and center[locked and center.locked_loc_vars and 'locked_loc_vars' or 'loc_vars'](center,{},card) or {}
 
@@ -284,7 +299,9 @@ function Mallatro.create_UIBox_your_collection_residents(page)
 
 					if center.resident_collection_share then
 						for _, v in ipairs(center.resident_collection_share) do
-							c:emplace(Card(c.T.x + c.T.w/2, c.T.y, G.CARD_W, G.CARD_H, G.P_CARDS.empty, G.P_CENTERS[v]))
+							local card = Card(c.T.x + c.T.w/2, c.T.y, G.CARD_W, G.CARD_H, G.P_CARDS.empty, G.P_CENTERS[v])
+							c:emplace(card)
+							card.sticker = get_joker_win_sticker(G.P_CENTERS[v])
 						end
 					end
 				end
@@ -635,3 +652,40 @@ function G.FUNCS.mall_can_use_active(e)
 	end
 end
 --#endregion
+
+function Mallatro.set_resident_win()
+  for k, v in pairs(G.mall_resident_area.cards) do
+	if v.config.center_key and v.ability.set == 'mall_Resident' then
+	  G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key] = G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key] or convert_usage_entry{count = 1, order = v.config.center.order, wins = {}, losses = {}, wins_by_key = {}, losses_by_key = {}}
+	  if G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key] then
+		G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins = G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins or {}
+		G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins_by_key[SMODS.stake_from_index(G.GAME.stake)] = (G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins_by_key[SMODS.stake_from_index(G.GAME.stake)] or 0) + 1
+	  end
+	end
+  end
+  G:save_settings()
+end
+
+local sdw_hook = set_deck_win
+function set_deck_win()
+	sdw_hook()
+	Mallatro.set_resident_win()
+end
+
+-- completion stickers aren't being affected by spritesteps. may submit pr for this in the future.
+--[[SMODS.SpriteStep {
+	key = "resident_sticker",
+	func = function(self, image, quad, sprite)
+		love.graphics.draw(image,quad,0,12)
+	end,
+	should_apply = function(self, sprite)
+		--local card = sprite.parent or sprite.role.major
+		--return card and card.ability and card.ability.mall_statuses and card.ability.mall_statuses.st_mall_burnt
+		return true --and card.edition and card.edition.key=='e_mall_burnt'
+	end
+}]]
+
+function Mallatro.become_admin(res)
+	res.config.mall_administrator = true
+	res.config.center:on_admin(res)
+end

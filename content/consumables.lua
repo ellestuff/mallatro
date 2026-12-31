@@ -82,3 +82,78 @@ SMODS.Consumable{
 		return false
 	end
 }
+
+-- For next update ;3
+SMODS.Consumable{
+	key='administrator',
+	set='Spectral',
+	atlas = "consumables",
+	pos = {x=2,y=0},
+	hidden = true,
+	loc_vars = function(self,info_queue,card)
+		if G.mall_resident_area then
+			local res = #G.mall_resident_area.cards == 1 and G.mall_resident_area.cards[1] or G.mall_resident_area.highlighted[1]
+			info_queue[#info_queue+1] = res and res.config.center or nil -- figure out later
+		end
+		return {}
+	end,
+	use = function(self, card, area, copier)
+		G.E_MANAGER:add_event(Event({
+			trigger = 'after',
+			delay = 0.4,
+			func = function()
+				play_sound('timpani')
+				res = #G.mall_resident_area.cards == 1 and G.mall_resident_area.cards[1] or G.mall_resident_area.highlighted[1]
+				--check_for_unlock { type = 'spawn_legendary' }
+				card:juice_up(0.3, 0.5)
+				res:juice_up(0.3, 0.5)
+				Mallatro.become_admin(res)
+				return true
+			end
+		}))
+		delay(0.6)
+	end,
+	can_use = function(self, card)
+		local res = #G.mall_resident_area.cards == 1 and G.mall_resident_area.cards[1] or G.mall_resident_area.highlighted[1]
+		return res and not res.config.mall_administrator and not res.config.center.no_admin
+	end,
+	in_pool = function(self)
+		for _, v in ipairs(G.mall_resident_area.cards) do
+			if not v.config.mall_administrator and not v.config.center.no_admin then return true end
+		end
+		return false
+	end,
+	unlocked = false,
+	check_for_unlock = function(self, args)
+		return args.type == "win" and #SMODS.find_card('res_mall_marie')>0
+	end
+}
+
+local shader = love.graphics.newShader(SMODS.NFS.newFileData(SMODS.current_mod.path ..
+	"assets/shaders/admin_spectral.fs"):getString())
+SMODS.SpriteStep {
+	key = "admin_spectral",
+	func = function(self, image, quad, sprite)
+		local s = shader--love.keyboard.isDown("lshift") and burn_shader_old or burn_shader
+		love.graphics.setShader(s)
+		
+		local card = sprite.parent or sprite.role.major
+
+		--local w,h = quad:getTextureDimensions()
+		--local sw,sh = quad:getViewport()
+
+		--s:send("offset", {w,h,sw,sh})
+		s:send("seed", (card.unique_val*100000)%1+math.floor(G.TIMERS.REAL*10))
+		--s:send("amp", 1.5+math.sin(G.TIMERS.REAL)*.1)
+		--s:send("size", {sprite.scale.x,sprite.scale.y})
+
+		--print(sprite.scale)
+
+		love.graphics.draw(image,quad,0,0)
+	end,
+	should_apply = function(self, sprite)
+		local card = sprite.parent or sprite.role.major
+		--return card and card.ability and card.ability.mall_statuses and card.ability.mall_statuses.st_mall_burnt
+		return card.config.center_key == 'c_mall_administrator'
+	end
+}

@@ -55,9 +55,7 @@ local igo_hook = Game.init_game_object
 function Game:init_game_object()
 	local g = igo_hook(self)
 
-	if not G.P_CENTERS.res_mall_sophie.unlocked then
-		g.mall_timer = 0
-	end
+	g.mall_timer = 0
 	g.mall_rerolls = 0
 	return g
 end
@@ -67,4 +65,13 @@ function G.FUNCS.reroll_shop(e)
 	rs_hook(e)
 	G.GAME.mall_rerolls = G.GAME.mall_rerolls + 1
 	check_for_unlock{type='mall_reroll'}
+end
+
+local cu_hook = Card.update
+function Card:update(dt)
+	if self.ability.set == 'mall_Resident' and not self.sticker_run then 
+        self.sticker_run = get_joker_win_sticker(self.config.center) or 'NONE'
+    end
+
+	cu_hook(self, dt)
 end

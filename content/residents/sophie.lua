@@ -1,4 +1,3 @@
-local unlock_timer = 30
 Mallatro.Resident{
 	key="sophie",
 	--colour = HEX("fcab66"),
@@ -10,7 +9,7 @@ Mallatro.Resident{
 		return {vars={card.ability.extra.timer_def,card.ability.extra.ante_scaling}}
 	end,
 	locked_loc_vars = function(self,info_queue,card)
-		return {vars={unlock_timer}}
+		return {vars={Mallatro.unlock_timer}}
 	end,
 	res_can_active = function(self,card)
 		return G.STATE == G.STATES.SELECTING_HAND and #SMODS.Edition:get_edition_cards(G.hand, true)>0
@@ -94,7 +93,7 @@ Mallatro.Resident{
 		G.GAME.starting_params.ante_scaling = G.GAME.starting_params.ante_scaling/card.ability.extra.ante_scaling
 	end,
 	check_for_unlock = function(self, args)
-		return args.type == "win" and G.GAME.mall_timer<unlock_timer*60
+		return args.type == "win" and G.GAME.mall_timer<Mallatro.unlock_timer*60
 	end,
 	unlocked = false
 }
@@ -155,6 +154,7 @@ SMODS.DrawStep {
 SMODS.Edition {
 	key = 'burnt',
 	shader = 'mall_burnt',
+	no_collection = true,
 	sound = { sound = 'mall_fizz', per = 1.4, vol = 0.6 },
 	config = { xmult = 2, held_xmult = .75, penalty = 20 },
 	loc_vars = function(self,info_queue,card)

@@ -1,26 +1,19 @@
--- Text Prefix Shortcuts
-local caption = '{C:elle,s:0.7,E:1}'
-
 return {
 	descriptions = {
-		
 		mall_Resident = {
 			-- Bio stuff :)
 			undiscovered = {
 				name="Not Discovered",
 				res_bio = {
-					"Purchase or obtain this resident",
+					"Purchase or obtain this Resident",
 					"in an unseeded run to learn more",
-				}
-			},
+			}},
 			undiscovered_plural = {
 				name="Not Discovered",
 				res_bio = {
-					"Purchase or obtain these residents",
+					"Purchase or obtain these Residents",
 					"in an unseeded run to learn more",
-				}
-			},
-
+			}},
 			shame = {
 				name = "{C:red}Lazy ass.",
 				res_bio = {
@@ -28,9 +21,7 @@ return {
 					" ",
 					"Poke elle. with a pointy stick if",
 					"this appears in a release build"
-				}
-			},
-			
+			}},
 			res_mall_chloe = {
 				name = 'Chloe',
 				text = {
@@ -46,8 +37,7 @@ return {
 					"When she discovered {C:res_set_canon}The Mall",
 					"it didn't take long for her to",
 					"make up her mind"
-				}
-			},
+			}},
 			res_mall_furry = {
 				name = "Furry",
 				text = {
@@ -64,8 +54,7 @@ return {
 					" ",
 					"...It just turned out a little",
 					"more {C:red}sentient{} than intended."
-				}
-			},
+			}},
 			res_mall_cheshire = {
 				name = "Cheshire",
 				text = {
@@ -87,8 +76,7 @@ return {
 					"Win a {T:res_mall_furry,C:res_mall_furry}Furry{} run",
 					"with at least {E:1,C:attention}#1#",
 					"cards in your deck"
-				}
-			},
+			}},
 			res_mall_sarah = {
 				name = 'Sarah',
 				text = {
@@ -109,8 +97,7 @@ return {
 					"this was a mistake...",
 					" ",
 					"{C:res_mall_cheshire}It was already too late."
-				}
-			},
+			}},
 			res_mall_sophie = {
 				name = 'Sophie',
 				text = {
@@ -122,11 +109,22 @@ return {
 					"but {C:red}speed up{} the {attention}timer",
 					"{C:red}X#2#{} base Blind size"
 				},
+				res_bio = {
+					"An early food {C:mall_Resident}Resident{}. Found out about",
+					"{C:res_mall_furry}Furry{} possessing {C:res_mall_chloe}Chloe{} and promised to",
+					"keep the {C:attention}secret{}, only to reveal the",
+					"truth a little too late and blame",
+					"herself forever for not stopping her",
+					"sooner...",
+					" ",
+					"Now spends her days drinking her",
+					"sorrows away as she believes everyone",
+					"hates her for helping hide a {C:red}murderer{}."
+				},
 				unlock = {
 					"Win a run in",
 					"under {E:1,C:attention}#1#{} minutes"
-				}
-			},
+			}},
 			res_mall_p41 = {
 				name = 'Prototype #1#41',
 				text = {
@@ -146,8 +144,7 @@ return {
 					" ",
 					"...Also, {C:res_mall_chloe}Chloe{} eventually adopted her",
 					"as her daughter."
-				}
-			},
+			}},
 			res_mall_feri = {
 				name = 'Feri',
 				text = {
@@ -172,8 +169,7 @@ return {
 					"Have a deck containing",
 					"cards of only {C:attention}one{} suit",
 					"{s:.8,C:attention}Erratic{s:.8} and {s:.8,C:attention}Checkered{s:.8} excluded"
-				}
-			},
+			}},
 			res_mall_drago = {
 				name = 'Drago',
 				text = {
@@ -196,8 +192,7 @@ return {
 				unlock = {
 					"Use {C:attention,E:1}#1#{} consumables",
 					"in a single run"
-				}
-			},
+			}},
 			res_mall_marie = {
 				name = 'Marie',
 				text = {
@@ -206,11 +201,22 @@ return {
 					"{C:attention}#1#{} different cards",
 					"Rerolls cost {C:money}$#2#{} more"
 				},
+				res_bio = {
+					"When you fall asleep at night, there's a",
+					"chance you may wake up in {C:res_set_canon}The Mall{}, a",
+					"place run by {C:res_mall_marie}Marie{}. As {C:res_set_canon}The Mall{}'s {C:attention}Admin{},",
+					"she has the ability to let people live",
+					"forever there via a verbal contract.",
+					" ",
+					"{C:res_set_canon}The Mall{} is free from capitalism, taxes,",
+					"and other woes of normal life. As a bonus,",
+					"these {C:mall_Resident}Residents{} also become colourful",
+					"Slime/Food people in the process."
+				},
 				unlock = {
 					"Reroll {C:attention,E:1}#1#{} times",
 					"in a single run"
-				}
-			},
+			}},
 			res_mall_riqa = {
 				name = 'Riqa',
 				text = {
@@ -231,8 +237,11 @@ return {
 					"She also has a {C:attention}massive hammer{}. And 4",
 					"arms. And a snake tail instead of legs.",
 					"It's a lot of things."
-				}
-			}
+				},
+				unlock = {
+					"Win a run in",
+					"under {E:1,C:attention}#1#{} minutes"
+			}}
 		},
 		Joker = {
 			j_mall_charging_cable = {
@@ -240,8 +249,7 @@ return {
 				text = {
 					"{C:mall_Resident}Residents{} gain {C:attention}+#1#{} full",
 					"bar of {C:green}max charge"
-				}
-			}
+			}}
 		},
 		Edition = {
 			e_mall_burnt = {
@@ -252,8 +260,7 @@ return {
 					"held or unscoring",
 					"{C:red}#3#{} seconds on {C:attention}discard",
 					"{C:inactive}(lasts only 1 hand)"
-				}
-			}
+			}}
 		},
 		Tarot = {
 			c_mall_battery = {
@@ -261,8 +268,7 @@ return {
 				text = {
 					"Fully {C:green}charge{} the",
 					"held {C:mall_Resident}Resident"
-				}
-			}
+			}}
 		},
 		Spectral = {
 			c_mall_rejuvenation = {
@@ -271,28 +277,40 @@ return {
 					"{C:mall_Resident}Residents{} permanently",
 					"gain {C:attention}#1#{} max {C:green}charge",
 					"{C:red}#2#{} hand size"
-				}
-			}
+			}},
+			c_mall_administrator = {
+				name = "Administrator",
+				text = {
+					"The selected {C:mall_Resident}Resident",
+					"permanently becomes",
+					"more {C:attention}powerful"
+				},
+				unlock = {
+					"Win a {T:res_mall_furry,C:res_mall_furry}Marie{} run"
+			}}
 		},
 		Back = {
 			b_mall_mall = {
 				name="Mall Deck",
 				text={
-					"Start with {C:attention}2{} residents",
-					"{C:red}X#1#{} base Blind size",
+					"Start with {C:attention}2{} Residents",
+					"{C:red}#1#{} Joker Slot",
 				},
-			},
+				unlock = {
+					"Win runs with {C:attention}#1#",
+					"different Residents",
+					"({C:res_mall_chloe,T:res_mall_chloe}Chloe{} excluded)"
+			}}
 		},
 		Other = {
 			undiscovered_mall_resident = {
 				name="Not Discovered",
 				text={
 					"Purchase or obtain",
-					"this resident in an",
+					"this Resident in an",
 					"unseeded run to",
 					"learn more",
-				}
-			},
+			}},
 
 			mall_feri_suitx = {
 				text={"{C:white,B:1}X#1#"}
@@ -309,22 +327,21 @@ return {
 					"released on February 25, 2026. In the game, the player must score points by",
 					"playing {C:blue}poker hands{} from a starting {C:blue}52-card deck{}, with a limited number of hands",
 					"and discards each round."
-				}
-			},
+			}},
 
 			mall_artist = {
 				name = 'Artist',
 				text = {
 					"Art by {C:attention}#1#",
 					"{C:inactive,s:0.7}#2#"
-				}
-			},
+			}},
 		},
 	},
 	misc = {
 		dictionary = {
 			k_mall_resident = "Resident",
 			k_mall_visitor = "Visitor",
+			k_mall_admin = "Admin",
 			b_mall_residents = "Residents",
 			--b_mall_statuses = "Statuses",
 
@@ -339,6 +356,7 @@ return {
 			run_select_mall_residents_plural = "Select Residents",
 			run_select_mall_residents_plural_random = "Random Residents",
 
+			mall_minus = "-",
 			mall_s = "s"
 		}
 	}

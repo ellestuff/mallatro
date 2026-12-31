@@ -214,7 +214,11 @@ return {
 			res_mall_riqa = {
 				name = 'Riqa',
 				text = {
-					"#1#s timer"
+					"There is a {C:attention}#1#{} second",
+					"{C:red}time limit{} while you",
+					"are in the {C:attention}Shop{},",
+					"{C:green}Rerolls{} cost time",
+					"instead of {C:money}money"
 				},
 				res_bio = {
 					"One day, {C:res_mall_riqa}Riqa{} decided to set her sights",
@@ -306,7 +310,15 @@ return {
 					"playing {C:blue}poker hands{} from a starting {C:blue}52-card deck{}, with a limited number of hands",
 					"and discards each round."
 				}
-			}
+			},
+
+			mall_artist = {
+				name = 'Artist',
+				text = {
+					"Art by {C:attention}#1#",
+					"{C:inactive,s:0.7}#2#"
+				}
+			},
 		},
 	},
 	misc = {
@@ -326,6 +338,8 @@ return {
 			run_select_mall_residents_random = "Random Resident",
 			run_select_mall_residents_plural = "Select Residents",
 			run_select_mall_residents_plural_random = "Random Residents",
+
+			mall_s = "s"
 		}
 	}
 }

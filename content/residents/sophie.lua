@@ -34,10 +34,10 @@ Mallatro.Resident{
 	update = function(self,card,dt)
 		local rdt = G.real_dt
 		card.ability.extra.timer_formatted = Mallatro.format_timer_text(card.ability.extra.timer)
-		if Mallatro.do_sophie_timer() and not Mallatro.timer_block then
+		if Mallatro.do_sophie_timer() and not Mallatro.sophie_timer_block then
 			card.ability.extra.timer = math.max(card.ability.extra.timer - rdt*card.ability.extra.timer_rate,0)
 			if card.ability.extra.timer == 0 then
-				Mallatro.timer_block = true
+				Mallatro.sophie_timer_block = true
 				if #G.hand.highlighted == 0 then
 					G.hand:add_to_highlighted(pseudorandom_element(G.hand.cards,'mall_sophie_timeout'))
 				end
@@ -57,7 +57,8 @@ Mallatro.Resident{
 					c[1] = 1
 					c[2] = 1
 					c[3] = 1
-					Mallatro.timer_block = false
+					Mallatro.sophie_timer_block = false
+					-- i considered replacing timer_def with self.config.extra.timer but i'm keeping it like this in case i wanna add something like birthright/red letter to the mod in a later update :)
 					card.ability.extra.timer = card.ability.extra.timer_def
 					card.ability.extra.timer_rate = 1
 					G.E_MANAGER:add_event(Event({

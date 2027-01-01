@@ -1,4 +1,4 @@
-function Mallatro.create_UIbox_sarah(card)
+function Mallatro.UIDEF.sarah(card)
 	local key = SMODS.Suits[card.ability.extra.suit].card_key.."_"..SMODS.Ranks[tostring(card.ability.extra.rank)].card_key
 
 	local c = SMODS.create_card({ key = "c_base", front = key })
@@ -79,12 +79,12 @@ function Mallatro.create_UIbox_sarah(card)
 						-- })
 						{ n=G.UIT.R, config={align = "cm", minw = 2.5, padding = 0.1, r = 0.1, hover = true, colour = G.C.ORANGE, button = "exit_overlay_menu", shadow = true}, nodes={
 							{ n=G.UIT.R, config={align = "cm", padding = 0, no_fill = true}, nodes={
-								{ n=G.UIT.T, config={text = "Back", scale = 0.5, colour = G.C.UI.TEXT_LIGHT} }
+								{ n=G.UIT.T, config={text = localize('b_back'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT} }
 	}}}}}}}}}}}}}
-	return create_UIBox_generic_options({
+	return create_UIBox_generic_options{
 		no_back = true,
 		contents = t
-	})
+	}
 end
 
 function G.FUNCS.mall_sarah_uitext(e)
@@ -120,7 +120,7 @@ Mallatro.Resident {
 			}
 		}, key = card.ability.mall_administrator and self.key.."_admin" or nil}
 	end,
-	res_active = function(self,card) G.FUNCS.overlay_menu({ definition = Mallatro.create_UIbox_sarah(card) }) end,
+	res_active = function(self,card) G.FUNCS.overlay_menu({ definition = Mallatro.UIDEF.sarah(card) }) end,
 	colour = HEX("81cefd"),
 	add_to_deck = function(self, card, from_debuff)
         G.hand:change_size(card.ability.extra.h_size)

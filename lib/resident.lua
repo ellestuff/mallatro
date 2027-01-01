@@ -37,7 +37,9 @@ Mallatro.Resident = SMODS.Center:extend{
 	res_active = function(self,card) end,
 	draw = function(self, card, layer)
 		if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
-			card.children.center:draw_shader(card.ability.mall_administrator and 'booster' or 'dissolve', nil, card.ability.mall_administrator and card.ARGS.send_to_shader or nil)
+			local usage = G.PROFILES[G.SETTINGS.profile].joker_usage[card.config.center_key]
+			local admin = (card.area.config.collection or card.area.config.run_select) and usage and usage.admin_win or card.ability.mall_administrator
+			card.children.center:draw_shader(admin and 'booster' or 'dissolve', nil, admin and card.ARGS.send_to_shader or nil)
 		end
 	end,
 	on_admin = function(self,card) end
@@ -656,10 +658,13 @@ end
 function Mallatro.set_resident_win()
   for k, v in pairs(G.mall_resident_area.cards) do
 	if v.config.center_key and v.ability.set == 'mall_Resident' then
-	  G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key] = G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key] or convert_usage_entry{count = 1, order = v.config.center.order, wins = {}, losses = {}, wins_by_key = {}, losses_by_key = {}}
-	  if G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key] then
-		G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins = G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins or {}
-		G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins_by_key[SMODS.stake_from_index(G.GAME.stake)] = (G.PROFILES[G.SETTINGS.profile].joker_usage[v.config.center_key].wins_by_key[SMODS.stake_from_index(G.GAME.stake)] or 0) + 1
+		local usage = G.PROFILES[G.SETTINGS.profile].joker_usage
+		local key = v.config.center_key
+	  usage[key] = usage[key] or convert_usage_entry{count = 1, order = v.config.center.order, wins = {}, losses = {}, wins_by_key = {}, losses_by_key = {}}
+	  if usage[key] then
+		usage[key].wins = usage[key].wins or {}
+		usage[key].wins_by_key[SMODS.stake_from_index(G.GAME.stake)] = (usage[key].wins_by_key[SMODS.stake_from_index(G.GAME.stake)] or 0) + 1
+		usage[key].admin_win = v.ability.mall_administrator or nil
 	  end
 	end
   end

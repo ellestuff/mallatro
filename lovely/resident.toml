@@ -47,7 +47,8 @@ target = "functions/common_events.lua"
 pattern = 'for _, v in ipairs(info_queue) do'
 position = "before"
 payload = '''
-if (card and card.config.center.set == 'mall_Resident' and card.area == G.mall_resident_area and not(card.ability and card.ability.mall_administrator) and #SMODS.find_card('c_mall_administrator')>0) then
+if (card and card.config.center.set == 'mall_Resident' and card.area and ((card.area == G.mall_resident_area and not(card.ability and card.ability.mall_administrator) and #SMODS.find_card('c_mall_administrator')>0)) or
+		(card and (card.area.config.collection or card.area.config.run_select) and G.PROFILES[G.SETTINGS.profile].joker_usage[card.config.center_key] and G.PROFILES[G.SETTINGS.profile].joker_usage[card.config.center_key].admin_win)) then -- this code is so fucking disgusting i hate it it's 7:30am i've not slept in 20 hours it's just turned 2027 and THIS is all i've done all day i literally have my girlfriend over rn i could be snuggling up with her but nooooo i'm debugging THIS BULLSHIT fml
 	-- Lazily copypasted lmao
 	local loc_vars = card.config.center:loc_vars({},card) or {vars={}}
 	loc_vars.vars = loc_vars.vars or {}

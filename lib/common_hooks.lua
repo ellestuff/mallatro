@@ -75,3 +75,50 @@ function Card:update(dt)
 
 	cu_hook(self, dt)
 end
+
+local ps_hook = G.FUNCS.profile_select
+function G.FUNCS.profile_select(e)
+	if Mallatro.data.config.first_time_disclaimer then
+		Mallatro.data.config.first_time_disclaimer = false
+		G.FUNCS.overlay_menu{ definition = Mallatro.UIDEF.unlock_all_disclaimer() }
+	else
+		ps_hook(e)
+	end
+end
+
+function Mallatro.UIDEF.unlock_all_disclaimer()
+	local text = {}
+	local text_lines = {}
+	localize({type="descriptions", set="Other", key='mall_unlock_all_disclaimer', nodes=text, default_col=G.C.UI.TEXT_LIGHT})
+	for i, line in ipairs(text) do text_lines[#text_lines+1] = {n = G.UIT.R, config = {align = i==#text and "cr" or "cl", padding = -0.05}, nodes = line} end
+
+	local card = Card(G.ROOM.T.x,G.ROOM.T.y,G.CARD_W,G.CARD_H,nil,G.P_CENTERS.j_joker, { bypass_discovery_center = true, bypass_discovery_ui = true })
+	card.no_ui = true
+	card.states.drag.can = false
+	card.children.center.atlas = G.ASSET_ATLAS.mall_res_locked
+	card.children.center:set_sprite_pos{x=0,y=0}
+
+	local t = {{n=G.UIT.R,config={padding = -0.2},nodes = {
+		{n=G.UIT.R,config={align='cm'},nodes={
+			{ n=G.UIT.R, config={align = "cm"}, nodes={
+				{ n=G.UIT.R, config={align = "cl", padding = 0.2, r=.1,colour=G.C.BLACK}, nodes={
+					{n=G.UIT.T,config={text=localize{set='Other',key='mall_unlock_all_disclaimer',type='name_text'},colour=G.C.UI.TEXT_LIGHT,scale=.6}}}}}},
+			{ n=G.UIT.R, config={align = "cm", padding = 0.2}, nodes={
+				{ n=G.UIT.C, config={align = "cm", padding = 0.2, r=.1,colour=G.C.BLACK}, nodes=text_lines},
+				{ n=G.UIT.C, config={align = "cm"}, nodes={
+					{ n=G.UIT.R, config={align = "cm", padding = 0.1}, nodes={
+						{ n=G.UIT.R, config={align = "cm"}, nodes={{n=G.UIT.O,config={object=card}}}},
+						{ n=G.UIT.R, config={align = "cm"}, nodes={{n=G.UIT.T,config={text=localize('mall_disclaimer_silly'),colour=G.C.UI.TEXT_LIGHT,scale=.4}}}},
+						{ n=G.UIT.R, config={align = "cm"}, nodes={{n=G.UIT.T,config={text=localize('b_mall_residents'),colour=G.C.UI.TEXT_LIGHT,scale=.4}}}},
+		}}}}}}}},
+		{ n=G.UIT.R, config={align = "cm", padding = 0.3}, nodes={
+			{ n=G.UIT.C, config={align = "cm", minw = 3.5, padding = 0.1, r = 0.1, hover = true, colour = G.C.BLUE, button = "profile_select", shadow = true}, nodes={
+				{ n=G.UIT.R, config={align = "cm", padding = 0, no_fill = true}, nodes={
+					{ n=G.UIT.T, config={text = localize('b_mall_continue'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT} }}}}},
+			{ n=G.UIT.C, config={align = "cm", minw = 3.5, padding = 0.1, r = 0.1, hover = true, colour = G.C.ORANGE, button = "exit_overlay_menu", shadow = true}, nodes={
+				{ n=G.UIT.R, config={align = "cm", padding = 0, no_fill = true}, nodes={
+					{ n=G.UIT.T, config={text = localize('b_back'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT}}
+	}}}}}}}}}
+ 
+	return create_UIBox_generic_options{contents = t, no_back = true}
+end

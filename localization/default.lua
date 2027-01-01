@@ -488,6 +488,23 @@ return {
 					"Art by {C:attention}#1#",
 					"{C:inactive,s:0.7}#2#"
 			}},
+
+			mall_unlock_all_disclaimer = {
+				name = 'Disclaimer',
+				text = {
+					"{C:res_set_canon}Mallatro{} is best experienced with unlock",
+					"progression {C:attention}enabled{}, as to not overwhelm",
+					"new players with too many choices for",
+					"{C:mall_Resident}Residents{} at the beginning. The mod is",
+					"intended to be experienced over the",
+					"course of several runs and the progession",
+					"reflects this.",
+					" ",
+					"Please keep this in mind before",
+					"pressing {C:attention,E:1}Unlock All{}.",
+					"- elle."
+				}
+			}
 		},
 	},
 	misc = {
@@ -496,7 +513,9 @@ return {
 			k_mall_visitor = "Visitor",
 			k_mall_admin = "Admin",
 			b_mall_residents = "Residents",
-			--b_mall_statuses = "Statuses",
+
+			b_mall_continue = "Continue",
+			mall_disclaimer_silly = "Unlock my",
 
 			mall_res_set_all = "All Cards",
 			mall_res_set_canon = "The Mall",

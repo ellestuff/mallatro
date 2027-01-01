@@ -6,7 +6,7 @@
 	"prefix": "mall",
 	"badge_colour": "c287d1",
 	"dependencies": [
-		"Steamodded (>=26.1014.0~dev-c)"
+		"Steamodded (>=26.1223.0)"
 	],
 	"main_file": "main.lua",
 	"version": "1.0",

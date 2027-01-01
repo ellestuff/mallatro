@@ -16,7 +16,8 @@ Mallatro = {
 	should_skip_shop = function()
 		return #SMODS.find_card('res_mall_rebecca')>0 -- becca's currently shelved but this is for when she gets into the game properly
 	end,
-	unlock_timer = 30 -- time needed to unlock sophie and riqa
+	unlock_timer = 30, -- time needed to unlock sophie and riqa
+	UIDEF = {}
 }
 
 for _, v in ipairs{ -- Lib

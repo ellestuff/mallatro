@@ -11,8 +11,8 @@ pattern = 'if key == "3" then'
 position = "after"
 payload = '''
 if _card.ability.set == 'mall_Resident' and G.mall_resident_area and #G.mall_resident_area.cards < G.mall_resident_area.config.card_limit then
-    SMODS.add_card({area = G.mall_resident_area, key = _card.config.center.key})
-    _card:set_sprites(_card.config.center)
+	SMODS.add_card({area = G.mall_resident_area, key = _card.config.center.key})
+	_card:set_sprites(_card.config.center)
 end
 '''
 match_indent = true
@@ -36,7 +36,7 @@ pattern = "--add new debuffs"
 position = 'after'
 payload = '''
 for _, v in ipairs(G.mall_resident_area.cards) do
-    if not reset then self:debuff_card(v, true) end
+	if not reset then self:debuff_card(v, true) end
 end
 '''
 match_indent = true
@@ -47,14 +47,14 @@ target = "functions/common_events.lua"
 pattern = 'for _, v in ipairs(info_queue) do'
 position = "before"
 payload = '''
-if (card and card.ability and card.ability.mall_administrator) then
-    -- Lazily copypasted lmao
-	local loc_vars = card.config.center:loc_vars({},card)
-    local name = localize{set='Spectral',type='name_text',key='c_mall_administrator'}
-    
-    local error = localize{set='mall_Admins',type='name_text',key=card.config.center_key, vars = loc_vars.vars} == error
-    if not error then loc_vars.vars[-1] = name end
-    info_queue[#info_queue+1] = {set = 'mall_Admins', key = error and 'error' or card.config.center_key, vars = error and {name} or loc_vars and loc_vars.vars or nil} or nil
+if (card and card.config.center.set == 'mall_Resident' and card.area == G.mall_resident_area and not(card.ability and card.ability.mall_administrator) and #SMODS.find_card('c_mall_administrator')>0) then
+	-- Lazily copypasted lmao
+	local loc_vars = card.config.center:loc_vars({},card) or {vars={}}
+	loc_vars.vars = loc_vars.vars or {}
+	loc_vars.vars[-1] = localize{set='Spectral',type='name_text',key='c_mall_administrator'}
+
+	local error = localize{set='mall_Admins',type='name_text',key=card.config.center_key, vars = loc_vars.vars} == 'ERROR'
+	info_queue[#info_queue+1] = {set = 'mall_Admins', key = error and 'error' or card.config.center_key, vars = loc_vars.vars} or nil
 end
 '''
 match_indent = true

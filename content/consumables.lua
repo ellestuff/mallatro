@@ -95,13 +95,15 @@ SMODS.Consumable{
 	hidden = true,
 	loc_vars = function(self,info_queue,card)
 		if G.mall_resident_area then
-			for i, v in ipairs(G.mall_resident_area.cards) do
-				local loc_vars = v.config.center:loc_vars({},v)
-				local name = localize{set='mall_Resident',type='name_text',key=v.config.center_key, vars = loc_vars.vars}
-				
-				local error = localize{set='mall_Admins',type='name_text',key=v.config.center_key, vars = loc_vars.vars} == error
-				if not error then loc_vars.vars[-1] = name end
-				info_queue[#info_queue+1] = {set = 'mall_Admins', key = error and 'error' or v.config.center_key, vars = error and {name} or loc_vars and loc_vars.vars or nil} or nil
+			for _, v in ipairs(G.mall_resident_area.cards) do
+				if not v.ability.mall_administrator then
+					local loc_vars = v.config.center:loc_vars({},v) or {vars={}}
+					loc_vars.vars = loc_vars.vars or {}
+					loc_vars.vars[-1] = localize{set='mall_Resident',type='name_text',key=v.config.center_key, vars = loc_vars.vars}
+
+					local error = localize{set='mall_Admins',type='name_text',key=v.config.center_key, vars = loc_vars.vars} == 'ERROR'
+					info_queue[#info_queue+1] = {set = 'mall_Admins', key = error and 'error' or v.config.center_key, vars = loc_vars.vars} or nil
+				end
 			end
 		end
 		return {}

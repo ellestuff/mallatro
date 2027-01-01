@@ -335,7 +335,7 @@ return {
 		},
 		mall_Admins = {
 			error = {
-				name = "#1#",
+				name = "#-1#",
 				text = {
 					"No effect"
 			}},

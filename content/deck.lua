@@ -13,7 +13,7 @@ SMODS.Back{
     check_for_unlock = function(self,args)
 		local count = 0
         for k, v in pairs(G.PROFILES[G.SETTINGS.profile].joker_usage) do
-            if G.P_CENTERS[k].set == 'mall_Resident' and #v.wins>0 and k~="res_mall_chloe" then
+            if G.P_CENTERS[k] and G.P_CENTERS[k].set == 'mall_Resident' and #v.wins>0 and k~="res_mall_chloe" then
                 count = count + 1
             end
         end

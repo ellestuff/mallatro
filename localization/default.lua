@@ -333,6 +333,69 @@ return {
 					"and give {C:money}$#2#"
 			}}
 		},
+		mall_Admins = {
+			error = {
+				name = "#1#",
+				text = {
+					"No effect"
+			}},
+			res_mall_furry = {
+				name = "#-1#",
+				text = {
+					"Always {C:red}destroy{} the",
+					"{C:attention}leftmost{} held card"
+			}},
+			res_mall_cheshire = {
+				name = "#-1#",
+				text = {
+					"Gives {C:white,X:mult}X#2#{} per",
+					"card {C:red}destroyed"
+			}},
+			res_mall_sarah = {
+				name = "#-1#",
+				text = {
+					"Cards that match the",
+					"selected rank/suit",
+					"give {C:white,X:mult}X#4#{} Mult"
+			}},
+			res_mall_p41 = {
+				name = "#-1#",
+				text = {
+					"Targeted Jokers",
+					"are copied {C:attention}twice"
+			}},
+			res_mall_marie = {
+				name = "#-1#",
+				text = {
+					"Cycle quickly",
+					"through {C:attention}5{} cards"
+			}},
+			res_mall_sophie = {
+				name = "#-1#",
+				text = {
+					"{C:red}Burning{} cards no",
+					"longer speeds up",
+			}},
+			res_mall_feri = {
+				name = "#-1#",
+				text = {
+					"Cards only have a",
+					"{C:green}#2# in #3#{} chance to",
+					"be {C:red}destroyed"
+			}},
+			res_mall_drago = {
+				name = "#-1#",
+				text = {
+					"All {C:attention}visible{} cards",
+					"are rerolled"
+			}},
+			res_mall_riqa = {
+				name = "#-1#",
+				text = {
+					"Gain {C:money}$#2#",
+					"on reroll"
+			}}
+		},
 		Joker = {
 			j_mall_charging_cable = {
 				name = 'Charging Cable',
@@ -356,8 +419,8 @@ return {
 			c_mall_battery = {
 				name = 'The Battery',
 				text = {
-					"Fully {C:green}charge{} the",
-					"held {C:mall_Resident}Resident"
+					"Fully {C:green}charge",
+					"held {C:mall_Resident}Residents"
 			}}
 		},
 		Spectral = {

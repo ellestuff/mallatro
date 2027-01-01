@@ -40,3 +40,21 @@ for _, v in ipairs(G.mall_resident_area.cards) do
 end
 '''
 match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = 'for _, v in ipairs(info_queue) do'
+position = "before"
+payload = '''
+if (card and card.ability and card.ability.mall_administrator) then
+    -- Lazily copypasted lmao
+	local loc_vars = card.config.center:loc_vars({},card)
+    local name = localize{set='Spectral',type='name_text',key='c_mall_administrator'}
+    
+    local error = localize{set='mall_Admins',type='name_text',key=card.config.center_key, vars = loc_vars.vars} == error
+    if not error then loc_vars.vars[-1] = name end
+    info_queue[#info_queue+1] = {set = 'mall_Admins', key = error and 'error' or card.config.center_key, vars = error and {name} or loc_vars and loc_vars.vars or nil} or nil
+end
+'''
+match_indent = true

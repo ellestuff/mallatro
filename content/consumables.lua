@@ -47,16 +47,18 @@ SMODS.Consumable{
 			delay = 0.4,
 			func = function()
 				for _, v in ipairs(G.mall_resident_area.cards) do
-					G.E_MANAGER:add_event(Event({
-						trigger = 'ease',
-						blockable = false,
-						ref_table = v.ability.res_active,
-						ref_value = 'max',
-						ease_to = v.ability.res_active.max + card.ability.extra.charges,
-						delay = 0.4,
-						timer = "REAL",
-						ease = "quad"
-					}))
+					if v.ability.res_active then
+						G.E_MANAGER:add_event(Event({
+							trigger = 'ease',
+							blockable = false,
+							ref_table = v.ability.res_active,
+							ref_value = 'max',
+							ease_to = v.ability.res_active.max + card.ability.extra.charges,
+							delay = 0.4,
+							timer = "REAL",
+							ease = "quad"
+						}))
+					end
 				end
 
 				G.GAME.mall_rejuvenation_minus = G.GAME.mall_rejuvenation_minus or 1
@@ -83,18 +85,24 @@ SMODS.Consumable{
 	end
 }
 
--- For next update ;3
+-- I coded all the admin stuff on new years night bc I wanted to overscope :333
 SMODS.Consumable{
 	key='administrator',
 	set='Spectral',
 	atlas = "consumables",
+	soul_set = 'mall_Resident',
 	pos = {x=2,y=0},
 	hidden = true,
 	loc_vars = function(self,info_queue,card)
-		info_queue[#info_queue+1] = {set = 'mall_Resident', type = 'name_text', key = 'res_mall_chloe'}
 		if G.mall_resident_area then
-			local res = #G.mall_resident_area.cards == 1 and G.mall_resident_area.cards[1] or G.mall_resident_area.highlighted[1]
-			info_queue[#info_queue+1] = res and {set = 'mall_Resident', type = 'description', key = res.config.center_key} or nil -- figure out later
+			for i, v in ipairs(G.mall_resident_area.cards) do
+				local loc_vars = v.config.center:loc_vars({},v)
+				local name = localize{set='mall_Resident',type='name_text',key=v.config.center_key, vars = loc_vars.vars}
+				
+				local error = localize{set='mall_Admins',type='name_text',key=v.config.center_key, vars = loc_vars.vars} == error
+				if not error then loc_vars.vars[-1] = name end
+				info_queue[#info_queue+1] = {set = 'mall_Admins', key = error and 'error' or v.config.center_key, vars = error and {name} or loc_vars and loc_vars.vars or nil} or nil
+			end
 		end
 		return {}
 	end,
@@ -120,7 +128,7 @@ SMODS.Consumable{
 	end,
 	in_pool = function(self)
 		for _, v in ipairs(G.mall_resident_area.cards) do
-			if not v.ability.mall_administrator and not v.config.center.no_admin then return true end
+			if not v.ability.mall_administrator and not v.config.center.no_admin then return self.unlocked end
 		end
 		return false
 	end,

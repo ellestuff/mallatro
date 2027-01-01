@@ -26,7 +26,7 @@ vec4 effect( vec4 colour, Image texture, vec2 texture_coords, vec2 screen_coords
 	vec3 noiseB = mix(getColour(2),getColour(3),noise.x+.5);
 	vec3 noiseCol = mix(noiseA,noiseB,noise.y+.5);
 
-	col = col.rgb==vec3(0.,1.,0.) ? vec4(noiseCol,col.a) : col;
+	col = col.rgb==vec3(0x7a,0xa4,0xf2)/255. ? vec4(noiseCol,col.a) : col;
 
 	return col;
 }

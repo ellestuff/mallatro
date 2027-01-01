@@ -145,10 +145,10 @@ function Mallatro.sarah_get_id(card)
 	return r
 end
 
-function Mallatro.sarah_is_suit(card,suit)
+function Mallatro.sarah_is_suit(card,...)
 	local a = Mallatro.sarah_bypass
 	Mallatro.sarah_bypass = true
-	local r = card:is_suit(suit)
+	local r = card:is_suit(...)
 	Mallatro.sarah_bypass = a
 	return r
 end

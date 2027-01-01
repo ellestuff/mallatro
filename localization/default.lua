@@ -55,6 +55,16 @@ return {
 					"...It just turned out a little",
 					"more {C:red}sentient{} than intended."
 			}},
+			res_mall_furry_admin = {
+				name = "Furry",
+				text = {
+					"Destroy the {C:attention}leftmost{} held",
+					"card before scoring",
+					"and gain {X:mult,C:white}X#1#{} Mult",
+					"{C:inactive}(Currently {X:mult,C:white}X#3#{C:inactive} Mult)",
+					"{s:.75}Scores after everything else"
+			}},
+
 			res_mall_cheshire = {
 				name = "Cheshire",
 				text = {
@@ -77,17 +87,29 @@ return {
 					"with at least {E:1,C:attention}#1#",
 					"cards in your deck"
 			}},
+			res_mall_cheshire_admin = {
+				name = "Cheshire",
+				text = {
+					"Spend {C:green}charges{} to {C:red}destroy",
+					"selected cards and",
+					"draw from your {C:attention}Deck{},",
+					"{X:mult,C:white}X#2#{} per card destroyed",
+					"{C:inactive}(Currently {C:white,X:mult}X#3#{C:inactive} Mult)",
+					"{C:red}#1#{} discard"
+			}},
+
 			res_mall_sarah = {
 				name = 'Sarah',
-				text = {
-					"{V:1}#1#{} act as {C:attention}#2#s{} and",
-					"{C:attention}#2#s{} act as {V:1}#1#{}",
-					"instead of their actual",
-					"rank/suit {C:attention}during{} scoring,",
-					"Use to {C:attention}edit{}, charge",
-					"refills at end of round",
-					"{C:red}#3#{} hand size"
-				},
+				text = {{
+						"{C:attention}#1#s{} and {V:1}#2#{} act",
+						"as each other instead",
+						"of their usual rank/suit",
+						"{C:attention}during{} scoring",
+						"{C:red}#3#{} hand size"
+					},{
+						"Use to {C:attention}edit{}, charge",
+						"refills at end of round"
+				}},
 				res_bio = {
 					"{C:res_set_canon}The Mall{}'s smartest mind and",
 					"{C:res_mall_chloe}Chloe{}'s girlfriend. Repurposed",
@@ -98,6 +120,20 @@ return {
 					" ",
 					"{C:res_mall_cheshire}It was already too late."
 			}},
+			res_mall_sarah_admin = {
+				name = 'Sarah',
+				text = {{
+						"{C:attention}#1#s{} and {V:1}#2#{} act",
+						"as each other instead",
+						"of their usual rank/suit",
+						"{C:attention}during{} scoring, actual",
+						"#1#s of {V:1}#2#{} give",
+						"{C:white,X:mult}X#4#{} Mult when scored",
+						"{C:red}#3#{} hand size"
+					},{
+						"Use to {C:attention}edit{}, charge",
+						"refills at end of round"
+			}}},
 			res_mall_sophie = {
 				name = 'Sophie',
 				text = {
@@ -125,6 +161,16 @@ return {
 					"Win a run in",
 					"under {E:1,C:attention}#1#{} minutes"
 			}},
+			res_mall_sophie_admin = {
+				name = 'Sophie',
+				text = {
+					"There is a {C:attention}#1#{} second",
+					"{C:red}time limit{} while you",
+					"select your {C:attention}Hand{},",
+					"{C:attention}Use{} to apply {C:red}Burnt",
+					"to a random held card",
+					"{C:red}X#2#{} base Blind size"
+			}},
 			res_mall_p41 = {
 				name = 'Prototype #1#41',
 				text = {
@@ -145,16 +191,28 @@ return {
 					"...Also, {C:res_mall_chloe}Chloe{} eventually adopted her",
 					"as her daughter."
 			}},
+			res_mall_p41_admin = {
+				name = 'Prototype #1#41',
+				text = {
+					"Copy abilities of {C:attention}#2#{} random",
+					"{C:attention}copyable{} Jokers, changes",
+					"when {C:attention}Blind{} is selected,",
+					"copies abilities {C:attention}twice",
+					"{C:red}#3#{} Joker slots"
+			}},
+
 			res_mall_feri = {
 				name = 'Feri',
-				text = {
-					"Use to {C:red}destroy{} cards and",
-					"gain {C:white,X:attention}X#1#{} scoring values",
-					"for cards of that suit",
-					"All suits start with",
-					"{C:red}low{} scoring values",
-					"{element:1}"
-				},
+				text = {{
+						"Use to gain {C:white,X:attention}X#1#{} scoring",
+						"values for the suit of",
+						"the cards selected and",
+						"{C:red}destroy{} selected cards"
+					},{
+						"All suits start with",
+						"{C:red}low{} scoring values",
+						"{element:1}",
+				}},
 				res_bio = {
 					"This energetic {C:res_mall_feri}Pop Star{} is all",
 					"over {C:green}Plantoid{} society, and her",
@@ -170,6 +228,19 @@ return {
 					"cards of only {C:attention}one{} suit",
 					"{s:.8,C:attention}Erratic{s:.8} and {s:.8,C:attention}Checkered{s:.8} excluded"
 			}},
+			res_mall_feri_admin = {
+				name = 'Feri',
+				text = {{
+						"Use to gain {C:white,X:attention}X#1#{} scoring",
+						"values for the suit of",
+						"the cards selected,",
+						"with a {C:green}#2# in #3#{} chance",
+						"to {C:red}destroy{} each card"
+					},{
+						"All suits start with",
+						"{C:red}low{} scoring values",
+						"{element:1}",
+			}}},
 			res_mall_drago = {
 				name = 'Drago',
 				text = {
@@ -193,6 +264,16 @@ return {
 					"Use {C:attention,E:1}#1#{} consumables",
 					"in a single run"
 			}},
+			res_mall_drago_admin = {
+				name = 'Drago',
+				text = {
+					"Use to {C:green}reroll{} all {C:attention}visible",
+					"{C:attention}consumables{} into other",
+					"cards of the same {C:attention}set",
+					"{C:attention}#1#{} consumable slot",
+					"{C:red}#2#{} Joker slot"
+			}},
+
 			res_mall_marie = {
 				name = 'Marie',
 				text = {
@@ -241,6 +322,15 @@ return {
 				unlock = {
 					"Win a run in",
 					"under {E:1,C:attention}#1#{} minutes"
+			}},
+			res_mall_riqa_admin = {
+				name = 'Riqa',
+				text = {
+					"There is a {C:attention}#1#{} second",
+					"{C:red}time limit{} while you",
+					"are in the {C:attention}Shop{},",
+					"{C:green}Rerolls{} cost time",
+					"and give {C:money}$#2#"
 			}}
 		},
 		Joker = {
@@ -283,7 +373,7 @@ return {
 				text = {
 					"The selected {C:mall_Resident}Resident",
 					"permanently becomes",
-					"more {C:attention}powerful"
+					"more {C:legendary,E:1}powerful"
 				},
 				unlock = {
 					"Win a {T:res_mall_furry,C:res_mall_furry}Marie{} run"

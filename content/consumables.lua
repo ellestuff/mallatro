@@ -91,9 +91,10 @@ SMODS.Consumable{
 	pos = {x=2,y=0},
 	hidden = true,
 	loc_vars = function(self,info_queue,card)
+		info_queue[#info_queue+1] = {set = 'mall_Resident', type = 'name_text', key = 'res_mall_chloe'}
 		if G.mall_resident_area then
 			local res = #G.mall_resident_area.cards == 1 and G.mall_resident_area.cards[1] or G.mall_resident_area.highlighted[1]
-			info_queue[#info_queue+1] = res and res.config.center or nil -- figure out later
+			info_queue[#info_queue+1] = res and {set = 'mall_Resident', type = 'description', key = res.config.center_key} or nil -- figure out later
 		end
 		return {}
 	end,
@@ -115,11 +116,11 @@ SMODS.Consumable{
 	end,
 	can_use = function(self, card)
 		local res = #G.mall_resident_area.cards == 1 and G.mall_resident_area.cards[1] or G.mall_resident_area.highlighted[1]
-		return res and not res.config.mall_administrator and not res.config.center.no_admin
+		return res and not res.ability.mall_administrator and not res.config.center.no_admin
 	end,
 	in_pool = function(self)
 		for _, v in ipairs(G.mall_resident_area.cards) do
-			if not v.config.mall_administrator and not v.config.center.no_admin then return true end
+			if not v.ability.mall_administrator and not v.config.center.no_admin then return true end
 		end
 		return false
 	end,

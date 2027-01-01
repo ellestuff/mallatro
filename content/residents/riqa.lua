@@ -11,12 +11,12 @@ Mallatro.Resident{
 		info_queue[#info_queue+1] = {
 			set = "Other", key = "mall_artist", specific_vars = {"Alexi","@invalidos.bsky.social"}
 		}
-		return {vars={card.ability.extra.timer_def,colours={HEX("8d88ff")}}}
+		return {vars={card.ability.extra.timer_def,card.ability.extra.money,colours={HEX("8d88ff")}}, key = card.ability.mall_administrator and self.key.."_admin" or nil}
 	end,
 	locked_loc_vars = function(self,info_queue,card)
 		return {vars={Mallatro.unlock_timer}}
 	end,
-	config = {extra={timer_def = 60, timer = 60, timer_rate = 1, reroll_cost = 5, reroll_mod = 2}},
+	config = {extra={timer_def = 60, timer = 60, timer_rate = 1, reroll_cost = 5, reroll_mod = 0,money=2}},
 	update = function(self,card,dt)
 		local rdt = G.real_dt
 
@@ -137,5 +137,8 @@ function G.FUNCS.reroll_shop(e)
 	end
 	rs_hook(e)
 	G.GAME.current_round.reroll_cost = rc
+	if riqa.ability.mall_administrator then
+		ease_dollars(riqa.ability.extra.money)
+	end
 end
 

@@ -6,7 +6,7 @@ Mallatro.Resident{
 	config = {res_active = {max=3,charges=3,cost=1,gain=3}, extra={timer_def = 90, timer = 90, timer_rate = 1, ante_scaling=2}},
 	loc_vars = function(self,info_queue,card)
 		info_queue[#info_queue+1] = G.P_CENTERS.e_mall_burnt
-		return {vars={card.ability.extra.timer_def,card.ability.extra.ante_scaling}}
+		return {vars={card.ability.extra.timer_def,card.ability.extra.ante_scaling}, key = card.ability.mall_administrator and self.key.."_admin" or nil}
 	end,
 	locked_loc_vars = function(self,info_queue,card)
 		return {vars={Mallatro.unlock_timer}}
@@ -15,11 +15,13 @@ Mallatro.Resident{
 		return G.STATE == G.STATES.SELECTING_HAND and #SMODS.Edition:get_edition_cards(G.hand, true)>0
 	end,
 	res_active = function(self, card)
-		card.ability.extra.timer_rate = card.ability.extra.timer_rate*2
-		local c = card.children.mall_timer.definition.nodes[1].config.colour
-		c[1] = G.C.RED[1]
-		c[2] = G.C.RED[2]
-		c[3] = G.C.RED[3]
+		if not card.ability.mall_administrator then
+			card.ability.extra.timer_rate = card.ability.extra.timer_rate*2
+			local c = card.children.mall_timer.definition.nodes[1].config.colour
+			c[1] = G.C.RED[1]
+			c[2] = G.C.RED[2]
+			c[3] = G.C.RED[3]
+		end
 
 		pseudorandom_element(SMODS.Edition:get_edition_cards(G.hand, true),'mall_sophie_target'):set_edition("e_mall_burnt",false)
 		--[[local targets = {}

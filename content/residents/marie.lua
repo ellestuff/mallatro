@@ -7,7 +7,7 @@ Mallatro.marie_set_exclude = {
 	Default = true,
 	Enhanced = true
 }
-Mallatro.marie_shop_buttons = {
+Mallatro.shop_areas = {
 	shop_jokers = true
 }
 Mallatro.Resident{
@@ -31,21 +31,20 @@ Mallatro.Resident{
 					for _, c in ipairs(G[a].cards) do
 						if not Mallatro.marie_set_exclude[c.config.center.set] then
 							-- add cycle table if there is none
-							if not c.mall_marie_cycle then
-								c.mall_marie_cycle = {c.config.center_key}
-								for i=1,card.ability.extra.cycle_count-1 do
+							if not c.mall_marie_cycle or #c.mall_marie_cycle<card.ability.extra.cycle_count then
+								c.mall_marie_cycle = c.mall_marie_cycle or {c.config.center_key}
+								for i=1,card.ability.extra.cycle_count-#c.mall_marie_cycle do
 									c.mall_marie_cycle[#c.mall_marie_cycle+1] = SMODS.poll_object{set=c.config.center.set}
 							end end
 
 							-- cycle between keys
 							c.mall_marie_cycle_pos = ((c.mall_marie_cycle_pos or 0) + 1)%#c.mall_marie_cycle
 
+							local cb = not not c.children.buy_button
 							c:set_ability(c.mall_marie_cycle[c.mall_marie_cycle_pos+1])
 							c:set_cost()
-							if Mallatro.marie_shop_buttons[a] then
-								Mallatro.marie_create_card_ui = true
+							if cb then
 								Mallatro.quick_create_shop_card_ui(c)
-								Mallatro.marie_create_card_ui = false
 							elseif c.highlighted then 
 								--c:highlight(false)
 								c:highlight(true)

@@ -8,7 +8,7 @@ Mallatro.Resident{
 	colour = HEX("ff6cf4"),
 	res_set = "cameo",
 	pos = {x=1,y=2},
-	config = {res_active = {max=3,cost=1}, extra = {basex = .4,xmod=.2,suitx={}}},
+	config = {res_active = {max=3,cost=1}, extra = {basex = .5,xmod=.25,suitx={},odds=2}},
 	loc_vars = function(self, info_queue, card) -- code by @eremel_ tyyy
 		local suit_elements = {}
 		for _, suit in ipairs(SMODS.Suit.obj_buffer) do
@@ -18,7 +18,8 @@ Mallatro.Resident{
 		for _, suit_nodes in ipairs(suit_elements) do
 			out.nodes[#out.nodes+1] = {n=G.UIT.C, nodes = suit_nodes}
 		end
-		return {vars = {card.ability.extra.xmod,elements = {out}}}
+		local num,den = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'mall_feri_admin')
+		return {vars = {card.ability.extra.xmod,num,den,elements = {out}}, key = card.ability.mall_administrator and self.key.."_admin" or nil}
 	end,
 	set_ability = function(self,card,initial,delay_sprites)
 		for i, v in ipairs(SMODS.Suit.obj_buffer) do
@@ -32,6 +33,13 @@ Mallatro.Resident{
 		local targets = G.hand.highlighted
 		for _, v in ipairs(targets) do
 			card.ability.extra.suitx[v.config.card.suit] = card.ability.extra.suitx[v.config.card.suit] + card.ability.extra.xmod
+		end
+		if card.ability.mall_administrator then
+			for i = #targets, 1, -1 do
+				if not SMODS.pseudorandom_probability(card,'mall_feri_admin',1,card.ability.extra.odds) then
+					table.remove(targets,i)
+				end
+			end
 		end
 		SMODS.destroy_cards(targets)
 		card:juice_up()

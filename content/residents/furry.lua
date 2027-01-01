@@ -11,7 +11,7 @@ Mallatro.Resident{
 				if not card.furry_targeted then pool[#pool+1] = v end
 			end
 
-			local target = pseudorandom_element(pool,"mall_furry_eat")
+			local target = card.ability.mall_administrator and pool[1] or pseudorandom_element(pool,"mall_furry_eat")
 
 			if target then
 				target.furry_targeted = true
@@ -46,11 +46,11 @@ Mallatro.Resident{
 			return {
 				xmult = card.ability.extra.xmult
 			}
-		end 
+		end
 	end,
 	loc_vars = function(self, info_queue, card) return { vars = {
 		card.ability.extra.xmult_mod,
 		card.ability.extra.eaten,
 		card.ability.extra.xmult
-	}}end
+	}, key = card.ability.mall_administrator and self.key.."_admin" or nil}end
 }

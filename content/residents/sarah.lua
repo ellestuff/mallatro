@@ -108,33 +108,48 @@ end
 Mallatro.Resident {
 	key = 'sarah',
 	pos = {x=1,y=1},
-	config = { res_active = {max=1,round=true}, extra = { suit = 'Spades', rank = 'Ace', h_size = -1 } },
+	config = { res_active = {max=1,round=true}, extra = { suit = 'Spades', rank = 'Ace', h_size = -1, xmult = 2 } },
 	loc_vars = function(self, info_queue, card)
 		return { vars = {
-			card.ability.extra.suit,
 			card.ability.extra.rank,
+			card.ability.extra.suit,
 			SMODS.signed(card.ability.extra.h_size),
+			card.ability.extra.xmult,
 			colours = {
 				G.C.SUITS[card.ability.extra.suit]
 			}
-		}}
+		}, key = card.ability.mall_administrator and self.key.."_admin" or nil}
 	end,
 	res_active = function(self,card) G.FUNCS.overlay_menu({ definition = Mallatro.create_UIbox_sarah(card) }) end,
 	colour = HEX("81cefd"),
 	add_to_deck = function(self, card, from_debuff)
         G.hand:change_size(card.ability.extra.h_size)
     end,
+	calculate = function(self, card, context)
+		if card.ability.mall_administrator and context.individual and context.cardarea == G.play and Mallatro.sarah_is_suit(context.other_card,card.ability.extra.suit) and Mallatro.sarah_get_id(context.other_card) == SMODS.Ranks[card.ability.extra.rank].id then
+			return { xmult = card.ability.extra.xmult }
+		end
+	end,
     remove_from_deck = function(self, card, from_debuff)
         G.hand:change_size(-card.ability.extra.h_size)
     end
 }
 
--- Get actual ID, for use in Mint
-local sarah_bypass = false
+-- Get actual ID, for use in admin ability
+Mallatro.sarah_bypass = false
 function Mallatro.sarah_get_id(card)
-	sarah_bypass = true
+	local a = Mallatro.sarah_bypass
+	Mallatro.sarah_bypass = true
 	local r = card:get_id()
-	sarah_bypass = false
+	Mallatro.sarah_bypass = a
+	return r
+end
+
+function Mallatro.sarah_is_suit(card,suit)
+	local a = Mallatro.sarah_bypass
+	Mallatro.sarah_bypass = true
+	local r = card:is_suit(suit)
+	Mallatro.sarah_bypass = a
 	return r
 end
 
@@ -150,7 +165,7 @@ end
 
 local gid_hook = Card.get_id
 function Card:get_id()
-	if not sarah_bypass and not during_hand_calc then
+	if not Mallatro.sarah_bypass and not during_hand_calc then
 		local r
 		-- Sarah
 		for i,v in ipairs(SMODS.find_card('res_mall_sarah')) do
@@ -166,7 +181,7 @@ end
 
 local is_hook = Card.is_suit
 function Card:is_suit(suit,...)
-	if not during_hand_calc then
+	if not Mallatro.sarah_bypass and not during_hand_calc then
 		-- Sarah
 		for i,v in ipairs(SMODS.find_card('res_mall_sarah')) do
 			if SMODS.Ranks[v.ability.extra.rank].id==Mallatro.sarah_get_id(self) then

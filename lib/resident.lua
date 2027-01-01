@@ -17,7 +17,7 @@ Mallatro.Resident = SMODS.Center:extend{
 	end,
 	set_card_type_badge = function(self, card, badges)
 		local set = Mallatro.resident_sets[self.res_set]
-		badges[#badges + 1] = create_badge(localize(card.config.mall_administrator and 'k_mall_admin' or self.res_badge_key or set.badge_key or 'k_mall_resident'),
+		badges[#badges + 1] = create_badge(localize(card.ability.mall_administrator and 'k_mall_admin' or self.res_badge_key or set.badge_key or 'k_mall_resident'),
 			not Mallatro.card_obscured(card) and self.colour or get_type_colour(card.config.center or card.config, card), G.C.WHITE,1.2)
 		badges[#badges + 1] = create_badge(localize('mall_res_set_'..self.res_set),
 			set.colour, G.C.WHITE,.8)
@@ -37,7 +37,7 @@ Mallatro.Resident = SMODS.Center:extend{
 	res_active = function(self,card) end,
 	draw = function(self, card, layer)
 		if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
-			card.children.center:draw_shader(card.config.mall_administrator and 'booster' or 'dissolve', nil, card.config.mall_administrator and card.ARGS.send_to_shader or nil)
+			card.children.center:draw_shader(card.ability.mall_administrator and 'booster' or 'dissolve', nil, card.ability.mall_administrator and card.ARGS.send_to_shader or nil)
 		end
 	end,
 	on_admin = function(self,card) end
@@ -686,6 +686,6 @@ end
 }]]
 
 function Mallatro.become_admin(res)
-	res.config.mall_administrator = true
+	res.ability.mall_administrator = true
 	res.config.center:on_admin(res)
 end

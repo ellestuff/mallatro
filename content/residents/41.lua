@@ -5,7 +5,7 @@ Mallatro.Resident{
 	config = { extra = {count = 2, targets = {}, slots=-2 }},
 	pos = {x=2,y=1},
 	loc_vars = function(self, info_queue, card)
-		local ret = { vars = { "#", card.ability.extra.count, SMODS.signed(card.ability.extra.slots) }}
+		local ret = { vars = { "#", card.ability.extra.count, SMODS.signed(card.ability.extra.slots) }, key = card.ability.mall_administrator and self.key.."_admin" or nil}
 
 		-- Copied from VanillaRemade Brainstorm
 		if card.area and card.area == G.mall_resident_area and #card.ability.extra.targets>0 then
@@ -65,6 +65,7 @@ Mallatro.Resident{
 
 		for _, v in ipairs(card.ability.extra.targets) do
 			ret[#ret+1] = SMODS.blueprint_effect(card, Mallatro.get_by_sortid(v), context)
+			if card.ability.mall_administrator then ret[#ret+1] = SMODS.blueprint_effect(card, Mallatro.get_by_sortid(v), context) end
 		end
 		return SMODS.merge_effects(ret)
 	end,

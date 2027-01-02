@@ -207,7 +207,7 @@ return {
 						"Use to gain {C:white,X:attention}X#1#{} scoring",
 						"values for the suit of",
 						"the cards selected and",
-						"{C:red}destroy{} selected cards"
+						"{C:red}debuff{} selected cards"
 					},{
 						"All suits start with",
 						"{C:red}low{} scoring values",
@@ -235,7 +235,7 @@ return {
 						"values for the suit of",
 						"the cards selected,",
 						"with a {C:green}#2# in #3#{} chance",
-						"to {C:red}destroy{} each card"
+						"to {C:red}debuff{} each card"
 					},{
 						"All suits start with",
 						"{C:red}low{} scoring values",
@@ -530,6 +530,9 @@ return {
 
 			mall_minus = "-",
 			mall_s = "s"
+		},
+		v_dictionary = {
+			a_mall_x = "X#1#"
 		}
 	}
 }

@@ -41,7 +41,17 @@ Mallatro.Resident{
 				end
 			end
 		end
-		SMODS.destroy_cards(targets)
+		for _, v in ipairs(targets) do
+			G.E_MANAGER:add_event(Event{trigger='after',delay=.1,func=function()
+				SMODS.debuff_card(v,true,'mall_feri',true)
+				v:juice_up()
+				play_sound('tarot2')
+				SMODS.calculate_effect({
+					message = localize { type = 'variable', key = 'a_mall_x', vars = { card.ability.extra.xmod } },
+                    colour = G.C.SUITS[v.config.card.suit],
+                    delay = 0.2},v)
+			return true end})
+		end
 		card:juice_up()
 	end,
 	update = function(self,card,dt)

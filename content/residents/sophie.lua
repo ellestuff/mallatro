@@ -104,7 +104,7 @@ function Mallatro.do_sophie_timer()
 	return G.STATE == G.STATES.SELECTING_HAND or G.STATE == G.STATES.DRAW_TO_HAND
 end
 function Mallatro.do_riqa_timer()
-	return G.STATE == G.STATES.SHOP or G.STATE == G.STATES.SMODS_BOOSTER_OPENED or G.STATE == G.STATES.SMODS_REDEEM_VOUCHER
+	return G.STATE == G.STATES.SHOP or G.STATE == G.STATES.SMODS_BOOSTER_OPENED or G.STATE == G.STATES.SMODS_REDEEM_VOUCHER or G.STATE == G.STATES.PLAY_TAROT
 end
 
 function Mallatro.format_timer_text(amt)

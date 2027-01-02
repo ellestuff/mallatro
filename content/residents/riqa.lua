@@ -42,7 +42,10 @@ Mallatro.Resident{
 					return true end})
 					G.E_MANAGER:add_event(Event{trigger="after",func=function()
 						--print("Toggling Shop")
-						G.FUNCS.toggle_shop()
+						print(G.STATE)
+						if Mallatro.do_riqa_timer() then
+							G.FUNCS.toggle_shop()
+						end
 					return true end})
 				end
 			end

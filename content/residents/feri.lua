@@ -43,7 +43,6 @@ Mallatro.Resident{
 		end
 		SMODS.destroy_cards(targets)
 		card:juice_up()
-		SMODS.draw_cards(#targets)
 	end,
 	update = function(self,card,dt)
 		if G.hand then card.ability.res_active.cost = #G.hand.highlighted end

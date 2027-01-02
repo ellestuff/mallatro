@@ -75,10 +75,14 @@ Mallatro.Resident{
 		end
 	end,
 	check_for_unlock = function(self, args)
+		if not args.type == 'min_hand_size' then print(args.type) end
 		if args.type == 'modify_deck' and G.GAME.round and G.GAME.round>0 and #G.playing_cards>0 and not Mallatro.feri_unlock_exclude[G.GAME.selected_back.effect.center.key] then
 			local suit = G.playing_cards[1].config.card.suit
 			for _, playing_card in ipairs(G.playing_cards or {}) do
-				if playing_card:is_suit(suit,true) then return false end
+				if not playing_card:is_suit(suit,true) or playing_card.config.card.suit ~= suit then -- Checks actual suit whilst checking for stuff like stone cards
+					print(("found %s when looking for %s"):format(playing_card.config.card.suit,suit))
+					return false
+				end
 			end
 			return true
 		end

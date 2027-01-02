@@ -41,11 +41,8 @@ Mallatro.Resident{
 						end
 					return true end})
 					G.E_MANAGER:add_event(Event{trigger="after",func=function()
-						--print("Toggling Shop")
-						print(G.STATE)
-						if Mallatro.do_riqa_timer() then
-							G.FUNCS.toggle_shop()
-						end
+						G.FUNCS.toggle_shop()
+						Mallatro.exiting_shop = true
 					return true end})
 				end
 			end
@@ -61,35 +58,10 @@ Mallatro.Resident{
 			--print("TEST")
 			--print(card.ability.extra.timer)
 			--print(Mallatro.do_riqa_timer())
-			G.E_MANAGER:add_event(Event{blocking=false,trigger="after",delay=.2,func=function()
-				--if not G.GAME.blind.in_blind then return true end
-				if Mallatro.do_riqa_timer() then
-					local c = card.children.mall_timer.definition.nodes[1].config.colour
-					Mallatro.riqa_timer_block = false
-					G.E_MANAGER:add_event(Event({
-						trigger = 'ease',
-						blockable = false,
-						ref_table = c,
-						ref_value = 4,
-						ease_to = 1,
-						delay = 0.2,
-						timer = "REAL",
-						ease = "outquad"
-					}))
-				return true end
-			end})
+			Mallatro.show_timer(card)
 		end
 		if context.ending_shop then
-			G.E_MANAGER:add_event(Event({
-				trigger = 'ease',
-				blockable = false,
-				ref_table = card.children.mall_timer.definition.nodes[1].config.colour,
-				ref_value = 4,
-				ease_to = 0,
-				delay = 0.2,
-				timer = "REAL",
-				ease = "outquad"
-			}))
+			Mallatro.hide_timer(card)
 		end
 	end,
 	add_to_deck = function(self, card, from_debuff)
@@ -145,3 +117,9 @@ function G.FUNCS.reroll_shop(e)
 	end
 end
 
+local ts_hook = G.FUNCS.toggle_shop
+function G.FUNCS.toggle_shop(e)
+	G.E_MANAGER:add_event(Event{func=function()
+		ts_hook(e)
+	return true end})
+end

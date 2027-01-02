@@ -76,9 +76,10 @@ Mallatro.Resident{
 }
 
 function Mallatro.quick_create_shop_card_ui(card)
+	local a = card.area
 	G.E_MANAGER:add_event(Event({
 		func = (function()
-			if card.opening then return true end
+			if card.opening or card.area ~= a then return true end
 			local t1 = {
 				n=G.UIT.ROOT, config = {minw = 0.6, align = 'tm', colour = darken(G.C.BLACK, 0.2), shadow = true, r = 0.05, padding = 0.05, minh = 1}, nodes={
 					{n=G.UIT.R, config={align = "cm", colour = lighten(G.C.BLACK, 0.1), r = 0.1, minw = 1, minh = 0.55, emboss = 0.05, padding = 0.03}, nodes={

@@ -27,10 +27,19 @@ Mallatro.Resident{
 		end
 	end,
 	res_can_active = function(self,card)
-		return #G.hand.highlighted > 0
+		local count = 0
+		for i, v in ipairs(G.hand.highlighted) do
+			if not v.debuff then count = count+1 end
+		end
+
+		return count > 0
 	end,
 	res_active = function(self, card)
-		local targets = G.hand.highlighted
+		local targets = {}
+		for i, v in ipairs(G.hand.highlighted) do
+			if not v.debuff then targets[#targets+1] = v end
+		end
+		
 		for _, v in ipairs(targets) do
 			card.ability.extra.suitx[v.config.card.suit] = card.ability.extra.suitx[v.config.card.suit] + card.ability.extra.xmod
 		end
@@ -55,7 +64,15 @@ Mallatro.Resident{
 		card:juice_up()
 	end,
 	update = function(self,card,dt)
-		if G.hand then card.ability.res_active.cost = #G.hand.highlighted end
+		if G.hand then
+			
+			local count = 0
+			for i, v in ipairs(G.hand.highlighted) do
+				if not v.debuff then count = count+1 end
+			end
+			card.ability.res_active.cost = count
+			
+		end
 	end,
 	check_for_unlock = function(self, args)
 		if args.type == 'modify_deck' and G.GAME.round and G.GAME.round>0 and #G.playing_cards>0 and not Mallatro.feri_unlock_exclude[G.GAME.selected_back.effect.center.key] then

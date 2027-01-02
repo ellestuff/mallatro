@@ -19,3 +19,43 @@ payload = '''
 }} or
 '''
 match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "functions/button_callbacks.lua"
+pattern = '''func = function()
+	G.shaop.alignment.offset.y = G.ROOM.T.y + 29
+	G.SHOP_SIGN.alignment.offset.y = -15'''
+position = "at"
+payload = '''func = function()
+	if G.shop then
+		G.shop.alignment.offset.y = G.ROOM.T.y + 29
+		G.SHOP_SIGN.alignment.offset.y = -15
+	end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "functions/button_callbacks.lua"
+pattern = '''func = function()
+	G.shaop:remove()
+	G.shop = nil
+	G.SHOP_SIGN:remove()
+	G.SHOP_SIGN = nil
+	G.STATE_COMPLETE = false
+	G.STATE = G.STATES.BLIND_SELECT
+	G.CONTROLLER.locks.toggle_shop = nil'''
+position = "at"
+payload = '''func = function()
+	if G.shop then
+		G.shop:remove()
+		G.shop = nil
+		G.SHOP_SIGN:remove()
+		G.SHOP_SIGN = nil
+		G.STATE_COMPLETE = false
+		G.STATE = G.STATES.BLIND_SELECT
+		G.CONTROLLER.locks.toggle_shop = nil
+	end
+'''
+match_indent = true

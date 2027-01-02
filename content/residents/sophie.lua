@@ -1,3 +1,41 @@
+function Mallatro.show_timer(card)
+	local c = card.children.mall_timer.definition.nodes[1].config.colour
+	c[1] = 1
+	c[2] = 1
+	c[3] = 1
+
+	if card.config.center_key == 'res_mall_sophie' then Mallatro.sophie_timer_block = false end
+	if card.config.center_key == 'res_mall_riqa' then Mallatro.riqa_timer_block = false end
+	
+	-- i considered replacing timer_def with self.config.extra.timer but i'm keeping it like this in case i wanna add something like birthright/red letter to the mod in a later update :)
+	card.ability.extra.timer = card.ability.extra.timer_def
+	card.ability.extra.timer_rate = 1
+	
+	G.E_MANAGER:add_event(Event({
+		trigger = 'ease',
+		blockable = false,
+		ref_table = c,
+		ref_value = 4,
+		ease_to = 1,
+		delay = 0.2,
+		timer = "REAL",
+		ease = "outquad"
+	}))
+end
+
+function Mallatro.hide_timer(card)
+	G.E_MANAGER:add_event(Event({
+		trigger = 'ease',
+		blockable = false,
+		ref_table = card.children.mall_timer.definition.nodes[1].config.colour,
+		ref_value = 4,
+		ease_to = 0,
+		delay = 0.2,
+		timer = "REAL",
+		ease = "outquad"
+	}))
+end
+
 Mallatro.Resident{
 	key="sophie",
 	--colour = HEX("fcab66"),
@@ -54,38 +92,12 @@ Mallatro.Resident{
 			G.E_MANAGER:add_event(Event{blocking=false,trigger="after",delay=.2,func=function()
 				if not G.GAME.blind.in_blind then return true end
 				if Mallatro.do_sophie_timer() then
-					local c = card.children.mall_timer.definition.nodes[1].config.colour
-					c[1] = 1
-					c[2] = 1
-					c[3] = 1
-					Mallatro.sophie_timer_block = false
-					-- i considered replacing timer_def with self.config.extra.timer but i'm keeping it like this in case i wanna add something like birthright/red letter to the mod in a later update :)
-					card.ability.extra.timer = card.ability.extra.timer_def
-					card.ability.extra.timer_rate = 1
-					G.E_MANAGER:add_event(Event({
-						trigger = 'ease',
-						blockable = false,
-						ref_table = c,
-						ref_value = 4,
-						ease_to = 1,
-						delay = 0.2,
-						timer = "REAL",
-						ease = "outquad"
-					}))
+					Mallatro.show_timer(card)
 				return true end
 			end})
 		end
-		if context.press_play then
-			G.E_MANAGER:add_event(Event({
-				trigger = 'ease',
-				blockable = false,
-				ref_table = card.children.mall_timer.definition.nodes[1].config.colour,
-				ref_value = 4,
-				ease_to = 0,
-				delay = 0.2,
-				timer = "REAL",
-				ease = "outquad"
-			}))
+		if context.end_of_round and context.main_eval or context.press_play then
+			Mallatro.hide_timer(card)
 		end
 	end,
 	add_to_deck = function(self, card, from_debuff)
@@ -182,12 +194,6 @@ SMODS.Edition {
 				colour = G.C.RED,
 				remove_default_message = true
 			}
-		end
-		if context.after then
-			G.E_MANAGER:add_event(Event{func=function()
-					card:set_edition(nil,false,true)
-					card:juice_up()
-			return true end})
 		end
 		if context.discard and card == context.other_card then
 			G.E_MANAGER:add_event(Event{func=function()

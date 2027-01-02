@@ -75,4 +75,15 @@ function Mallatro.data.calculate(self,context)
 			end
 		end
 	end
+	
+	if context.after then
+		for i,v in ipairs(G.playing_cards) do
+			if v.edition and v.edition.key == 'e_mall_burnt' then
+				G.E_MANAGER:add_event(Event{func=function()
+					v:set_edition(nil,false,true)
+					v:juice_up()
+				return true end})
+			end
+		end
+	end
 end
